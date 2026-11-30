@@ -15,10 +15,10 @@
     "image": "screenshot/screen-mini-games.jpg"
   },
   {
-    "repo": "arena",
-    "url": "https://script.google.com/macros/s/AKfycbxRAAv7qKYMtVODv6JhuKy5JA21TDGY06vysVhAL_fhkvEsZzPxHflTj_A4hr6mwRA9/exec",
-    "title": "2026 Long·Short Arena: 롱숏대전",
-    "description": "Simple Rules vs Discretionary FinFluencers<br>c.f. Joothree, Humanindicator<br>Google: Drive + Colab + GAS",
+    "repo": "finfluencers-arena",
+    "url": "https://script.google.com/macros/s/AKfycbx_4xOLhki0dEp0zuPWIoNWmxk5hHpb1ELcCzF1nQwWYA7bBcW5ma1IrSqmBc55z1Xz/exec",
+    "title": "2026 FinFluencers Arena: 롱숏대전",
+    "description": "Technical Rules vs Discretionary FinFluencers<br>c.f. Joothree, Humanindicator<br>Google: Drive + Colab + GAS",
     "target-audience": "자본시장과 실물경제의 방향성이 궁금한 사람들",
     "desired-impact": "확률적 롱숏 방향성 예측, 사후적 검증",
     "domain": "investment",
@@ -48,7 +48,7 @@
     "repo": "bot-live",
     "url": "https://github.com/primenumbersam/bot",
     "title": "Cloud Go: 투기전략실행 매매 봇",
-    "description": "돈복사 자동매매 서버<br>c.f. Freqtrade, OpenAPI<br>Go: GCP + Bybit",
+    "description": "돈 복사·삭제 자동매매 서버<br>c.f. Freqtrade, OpenAPI<br>Go: GCP + Bybit",
     "target-audience": "",
     "desired-impact": "",
     "domain": "investment",
