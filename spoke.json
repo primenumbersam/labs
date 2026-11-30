@@ -32,8 +32,8 @@
   {
     "repo": "bot-lab",
     "url": "https://primenumbersam.pages.dev",
-    "title": "Local Go: 전략·정책·가설 검증 봇",
-    "description": "무환각, 일관성, 저비용, 초고속, 초경량<br>c.f. LEAN, Matlab<br>Go: 'DB + Compute' MCP Server (Deterministic)",
+    "title": "Local Bot: 국면탐지·패턴탐색·가설검증",
+    "description": "무환각, 일관성, 저비용, 초고속, 초경량<br>c.f. LEAN, Matlab. 국면별 패턴 탐색, 전략 사후검증<br>Go: 'DB + Compute' MCP Server (Deterministic)",
     "target-audience": "",
     "desired-impact": "",
     "domain": "investment",
@@ -47,7 +47,7 @@
   {
     "repo": "bot-live",
     "url": "https://github.com/primenumbersam/bot",
-    "title": "Cloud Go: 투기전략실행 매매 봇",
+    "title": "Cloud Bot: 투기전략실행 매매 봇",
     "description": "돈 복사·삭제 자동매매 서버<br>c.f. Freqtrade, OpenAPI<br>Go: GCP + Bybit",
     "target-audience": "",
     "desired-impact": "",
