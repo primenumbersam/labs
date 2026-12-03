@@ -47,8 +47,8 @@
   {
     "repo": "bot-live",
     "url": "https://github.com/primenumbersam/bot",
-    "title": "Cloud Bot: 투기전략실행 매매 봇",
-    "description": "돈 복사·삭제 자동매매 서버<br>c.f. Freqtrade, OpenAPI<br>Go: GCP + Bybit",
+    "title": "Cloud Bot: 투기전략실행 매매대행 봇",
+    "description": "돈 복사·삭제 자동매매 원격서버<br>c.f. Freqtrade, Copy Trade<br>Go: GCP + OpenAPI SDK",
     "target-audience": "",
     "desired-impact": "",
     "domain": "investment",
