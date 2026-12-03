@@ -11,7 +11,7 @@
     "tool-ecosystem": "",
     "tool-framework": "emulatorJS, go, rust, tauri",
     "tool-deploy": "cloudflare",
-    "filter": "data_dynamic",
+    "filter": "ai",
     "image": "screenshot/screen-mini-games.jpg"
   },
   {
@@ -26,8 +26,38 @@
     "tool-ecosystem": "colab, gas",
     "tool-framework": "",
     "tool-deploy": "google",
+    "filter": "ai",
+    "image": "screenshot/screen-finfluencers.jpg"
+  },
+  {
+    "repo": "gdrive-sites",
+    "url": "https://sites.gitsam.com/apps",
+    "title": "무료 AI 블대리 (구글도구활용)",
+    "description": "무료 구글도구 투자분야 활용<br>Google Apps Orchestration",
+    "target-audience": "맞춤형 투자 정보가 필요한 금융시장 투자자",
+    "desired-impact": "소비자용 무료 도구들을 활용한 개인 맞춤형 투자 정보",
+    "domain": "investment",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "google",
+    "tool-framework": "google apps",
+    "tool-deploy": "google sties",
+    "filter": "ai",
+    "image": "screenshot/screen-google.jpg"
+  },
+  {
+    "repo": "naver-denoised",
+    "url": "https://github.com/primenumbersam/naver-denoised",
+    "title": "Naver Denoised",
+    "description": "네이버증권에서 잡음 제거한 시황판<br>Github: Local Cross OS App, Rust + Tauri",
+    "target-audience": "",
+    "desired-impact": "",
+    "domain": "investment",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "rust",
+    "tool-framework": "rust, tauri",
+    "tool-deploy": "github",
     "filter": "data_dynamic",
-    "image": "screenshot/arena.gif"
+    "image": "screenshot/screen-naver-denoised.jpg"
   },
   {
     "repo": "bot-lab",
@@ -60,21 +90,6 @@
     "image": "screenshot/bot.webp"
   },
   {
-    "repo": "gdrive-sites",
-    "url": "https://sites.gitsam.com/apps",
-    "title": "무료 AI 블대리 (구글도구활용)",
-    "description": "무료 구글도구 투자분야 활용<br>Google Apps Orchestration",
-    "target-audience": "맞춤형 투자 정보가 필요한 금융시장 투자자",
-    "desired-impact": "소비자용 무료 도구들을 활용한 개인 맞춤형 투자 정보",
-    "domain": "investment",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "google",
-    "tool-framework": "google apps",
-    "tool-deploy": "google sties",
-    "filter": "ai",
-    "image": "screenshot/screen-google.jpg"
-  },
-  {
     "repo": "mini-trading-diary",
     "url": "https://github.com/primenumbersam/mini-diary-trading",
     "title": "Mini Trading Diary",
@@ -88,21 +103,6 @@
     "tool-deploy": "local",
     "filter": "data_dynamic",
     "image": "screenshot/screen-trading-diary.jpg"
-  },
-  {
-    "repo": "naver-denoised",
-    "url": "https://github.com/primenumbersam/naver-denoised",
-    "title": "Naver Denoised",
-    "description": "네이버증권에서 잡음 제거한 시황판<br>Github: Local Cross OS App, Rust + Tauri",
-    "target-audience": "",
-    "desired-impact": "",
-    "domain": "investment",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "rust",
-    "tool-framework": "rust, tauri",
-    "tool-deploy": "github",
-    "filter": "data_dynamic",
-    "image": "screenshot/screen-naver-denoised.jpg"
   },
   {
     "repo": "blog-vercel-nextjs",
@@ -198,7 +198,7 @@
     "repo": "data-csat-breaker",
     "url": "https://huggingface.co/datasets/primenumbersam/data-csat-breaker",
     "title": "Dataset: CSAT Math",
-    "description": "HF: 고3 공통 수학 기출 시험(한국교육과정평가원, 교육청)을 표준 형식으로 바꾼 경량 데이터셋",
+    "description": "고3 공통 수학 기출 시험(한국교육과정평가원, 교육청)<br>HF: 표준 JSON LaTex Markdown 형식으로 바꾼 경량 데이터셋",
     "target-audience": "",
     "desired-impact": "",
     "domain": "technology",
@@ -206,7 +206,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "json, markdown",
     "tool-deploy": "Hugging Face",
-    "filter": "data_static",
+    "filter": "data_dynamic",
     "image": "screenshot/screen-data-csat-breaker.jpg"
   },
   {
@@ -315,21 +315,6 @@
     "image": "screenshot/screen-pdf-bookcase.jpg"
   },
   {
-    "repo": "lab-factory-video",
-    "url": "https://github.com/primenumbersam/lab-factory-video",
-    "title": "AI Video Factory",
-    "description": "텍스트만으로 온갖 영상 딸깍 제작<br>HyperFrames(HTML) vs Remotion(React)",
-    "target-audience": "",
-    "desired-impact": "",
-    "domain": "technology",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "",
-    "tool-framework": "",
-    "tool-deploy": "github",
-    "filter": "ai",
-    "image": "screenshot/screen-hyperframes.webp"
-  },
-  {
     "repo": "lab-factory-emoticon",
     "url": "https://gitsam.notion.site/Studio-AI-Directing-243d716ee0de801ba510d76792aef641?pvs=74",
     "title": "AI Artifacts Factory",
@@ -347,8 +332,8 @@
   {
     "repo": "hf",
     "url": "https://primenumbersam-demo.static.hf.space/",
-    "title": "Python Gradio Apps on HF",
-    "description": "SLMs & Text Summarizers (2026-10-04)<br>c.f. <a href=\"https://colab.research.google.com/github/primenumbersam/labs/blob/main/ai_models_decision.ipynb\" target=\"_blank\" class=\"underline hover:text-black\">Small Decision Models (Notebook)</a><br>",
+    "title": "HF 무료 런타임 쌀먹",
+    "description": "Python Gradio Apps for Small Models<br>c.f. <a href=\"https://colab.research.google.com/github/primenumbersam/labs/blob/main/ai_models_decision.ipynb\" target=\"_blank\" class=\"underline hover:text-black\">Small Decision Models (Notebook)</a><br>",
     "target-audience": "",
     "desired-impact": "",
     "domain": "technology",
@@ -358,6 +343,21 @@
     "tool-deploy": "Hugging Face",
     "filter": "ai",
     "image": "screenshot/screen-slm.jpg"
+  },
+  {
+    "repo": "lab-factory-video",
+    "url": "https://github.com/primenumbersam/lab-factory-video",
+    "title": "AI Video Factory",
+    "description": "텍스트만으로 각종 영상 딸깍 제작<br>HyperFrames(HTML) vs Remotion(React)",
+    "target-audience": "",
+    "desired-impact": "",
+    "domain": "technology",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "",
+    "tool-framework": "",
+    "tool-deploy": "github",
+    "filter": "ai",
+    "image": "screenshot/screen-hyperframes.jpg"
   },
   {
     "repo": "mini-local-diary",
