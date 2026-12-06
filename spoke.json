@@ -15,10 +15,25 @@
     "image": "screenshot/screen-mini-games.jpg"
   },
   {
+    "repo": "quant",
+    "url": "https://primenumbersam.pages.dev",
+    "title": "Quant: 투기모형 자료·학습·검증·실행",
+    "description": "무환각, 일관성, 저비용, 초고속, 초경량<br>c.f. LEAN, Freqtrade, Hummingbot, NautilusT<br>Go: DB + Lab + Bot Server (Deterministic)",
+    "target-audience": "",
+    "desired-impact": "국면탐지·패턴탐색·가설검증",
+    "domain": "investment",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "go",
+    "tool-framework": "go",
+    "tool-deploy": "local",
+    "filter": "data_dynamic",
+    "image": "screenshot/screen-quant.webp"
+  },
+  {
     "repo": "mini-bb",
     "url": "https://github.com/primenumbersam/mini-bb",
     "title": "Mini Browser Board",
-    "description": "정리광 (Neat Freaks)을 위한 시작페이지<br>c.f. Start.me, Chrome Start Tab, Google Keep<br>Supabase + Vercel",
+    "description": "정리광(Neat Freaks)을 위한 시작페이지<br>c.f. Start.me, Chrome Start Tab, Google Keep<br>Supabase + Vercel",
     "target-audience": "",
     "desired-impact": "Ordering OCD relief",
     "domain": "production",
@@ -28,11 +43,26 @@
     "tool-deploy": "github",
     "filter": "data_dynamic",
     "image": "screenshot/screen-mini-bb.jpg"
-  },  
+  },
+  {
+    "repo": "mini-trading-diary",
+    "url": "https://github.com/primenumbersam/mini-diary-trading",
+    "title": "Mini Trading Diary",
+    "description": "매매 계획+복기 일지 (일봉, 다중자산)<br>Docker Containered App, FastAPI + HTMX/js",
+    "target-audience": "주관적 예측의 체계적 복기가 필요한 금융시장 투자자 및 분석가",
+    "desired-impact": "Alternative to tradesviz,  tradervue",
+    "domain": "investment",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "Go",
+    "tool-framework": "FastAPI, HTMX",
+    "tool-deploy": "local",
+    "filter": "data_dynamic",
+    "image": "screenshot/screen-trading-diary.jpg"
+  },
   {
     "repo": "finfluencers-arena",
     "url": "https://script.google.com/macros/s/AKfycbx_4xOLhki0dEp0zuPWIoNWmxk5hHpb1ELcCzF1nQwWYA7bBcW5ma1IrSqmBc55z1Xz/exec",
-    "title": "경제유튜버 발언 평가판",
+    "title": "경제유튜버 신뢰도 평가판",
     "description": "Technical Rules vs Discretionary FinFluencers<br>c.f. Joothree, Humanindicator<br>Google: Drive + Colab + GAS",
     "target-audience": "경제유튜버 롱숏 예측의 사후적 검증이 궁금한 사람들",
     "desired-impact": "FinFluencers Arena",
@@ -60,36 +90,6 @@
     "image": "screenshot/screen-google.jpg"
   },
   {
-    "repo": "quant",
-    "url": "https://primenumbersam.pages.dev",
-    "title": "Quant: 투기모형 자료·학습·검증·실행",
-    "description": "무환각, 일관성, 저비용, 초고속, 초경량<br>c.f. LEAN, Freqtrade, Hummingbot, NautilusT<br>Go: DB + Lab + Bot Server (Deterministic)",
-    "target-audience": "",
-    "desired-impact": "국면탐지·패턴탐색·가설검증",
-    "domain": "investment",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "go",
-    "tool-framework": "go",
-    "tool-deploy": "local",
-    "filter": "data_dynamic",
-    "image": "screenshot/screen-quant.webp"
-  },
-  {
-    "repo": "mini-trading-diary",
-    "url": "https://github.com/primenumbersam/mini-diary-trading",
-    "title": "Mini Trading Diary",
-    "description": "매매 계획+복기 일지 (일봉, 다중자산)<br>Docker Containered App, FastAPI + HTMX/js",
-    "target-audience": "주관적 예측의 체계적 복기가 필요한 금융시장 투자자 및 분석가",
-    "desired-impact": "Alternative to tradesviz,  tradervue",
-    "domain": "investment",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "Go",
-    "tool-framework": "FastAPI, HTMX",
-    "tool-deploy": "local",
-    "filter": "data_dynamic",
-    "image": "screenshot/screen-trading-diary.jpg"
-  },
-  {
     "repo": "naver-denoised",
     "url": "https://github.com/primenumbersam/naver-denoised",
     "title": "Naver Denoised",
@@ -103,7 +103,7 @@
     "tool-deploy": "github",
     "filter": "data_dynamic",
     "image": "screenshot/screen-naver-denoised.jpg"
-  },  
+  },
   {
     "repo": "blog-vercel-nextjs",
     "url": "https://primenumbersam.vercel.app/",
@@ -298,7 +298,7 @@
     "tool-deploy": "github",
     "filter": "data_static",
     "image": "screenshot/screen-diary.jpg"
-  },    
+  },
   {
     "repo": "data-finance-us",
     "url": "https://github.com/primenumbersam/data-finance-us/",
