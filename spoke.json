@@ -123,7 +123,7 @@
     "repo": "lab-superstar-vix",
     "url": "https://primenumbersam-vix.streamlit.app/",
     "title": "Superstar VIX Dashboard",
-    "description": "Streamlit: Historical Volatility Index of Superstar Stocks in KR and US Market (daily).",
+    "description": "Streamlit: Historical Volatility Index of Superstar Stocks in KR and US Market (daily).<br>c.f. <a href=\"https://superstar-earnings.streamlit.app\" target=\"_blank\" class=\"underline hover:text-black\">Superstar Earnings & IV Tracker</a>",
     "target-audience": "주식시장 전문투자자",
     "desired-impact": "초양극화 경제구조에 맞는 historical VIX",
     "domain": "investment",
