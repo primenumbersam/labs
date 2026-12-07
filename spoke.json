@@ -61,7 +61,7 @@
   },
   {
     "repo": "finfluencers-arena",
-    "url": "https://script.google.com/macros/s/AKfycbxoHMZ197uD9ZRB6J3Y7sHaMn6IjbxcXWK9Se0PY7I/dev",
+    "url": "https://script.google.com/macros/s/AKfycbyA0xQyi2ggiB6jRa1O5XtdvJ1u_qEOeWk5PwNGZS9zQUQzo3SuHPx4CAHfSYZsz8Iw/exec",
     "title": "경제유튜버 신뢰도 평가",
     "description": "Technical Rules vs Discretionary FinFluencers<br>c.f. Joothree, Humanindicator<br>Google: Drive + Colab + Sheets + GAS",
     "target-audience": "경제유튜버 롱숏 예측의 사후적 검증이 궁금한 사람들",
