@@ -3,7 +3,7 @@
     "repo": "game",
     "url": "https://game.primenumbersam.workers.dev/",
     "title": "언어유희·잡다상식·감정위로",
-    "description": "Edu-tainment: 아재를 위한 두뇌운동 보상 웹게임<br>Cloudflare/Tailscale: PWA/Native (TypeScript + Capacitor)",
+    "description": "Edu-tainment: 아재의 두뇌운동 보상 웹게임<br>Cloudflare/Tailscale: PWA/Capacitor (TypeScript + Vite + PreAct)",
     "target-audience": "",
     "desired-impact": "",
     "domain": "technology",
@@ -11,7 +11,7 @@
     "tool-ecosystem": "",
     "tool-framework": "emulatorJS, go, rust, tauri",
     "tool-deploy": "cloudflare",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-mini-games.jpg"
   },
   {
@@ -26,14 +26,14 @@
     "tool-ecosystem": "go",
     "tool-framework": "go",
     "tool-deploy": "local",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-quant.webp"
   },
   {
     "repo": "mini-trading-diary",
     "url": "https://github.com/primenumbersam/mini-diary-trading",
     "title": "Mini Diary for Trading",
-    "description": "매매 계획+복기 일지 (일봉, 다중자산)<br>Docker Containered App, FastAPI + HTMX/js",
+    "description": "매매 계획+복기 일지 (다중자산, 일봉)<br>c.f. tradesviz,  tradervue<br>Docker Containered App, FastAPI + HTMX/js",
     "target-audience": "주관적 예측의 체계적 복기가 필요한 금융시장 투자자 및 분석가",
     "desired-impact": "Alternative to tradesviz,  tradervue",
     "domain": "investment",
@@ -41,7 +41,7 @@
     "tool-ecosystem": "Go",
     "tool-framework": "FastAPI, HTMX",
     "tool-deploy": "local",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-trading-diary.jpg"
   },
   {
@@ -56,7 +56,7 @@
     "tool-ecosystem": "data_dynamic",
     "tool-framework": "typescript",
     "tool-deploy": "github",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-mini-bb.jpg"
   },
   {
@@ -101,7 +101,7 @@
     "tool-ecosystem": "rust",
     "tool-framework": "rust, tauri",
     "tool-deploy": "github",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-naver-denoised.jpg"
   },
   {
@@ -116,7 +116,7 @@
     "tool-ecosystem": "js",
     "tool-framework": "nextjs",
     "tool-deploy": "vercel",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-kimp.jpg"
   },
   {
@@ -131,7 +131,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "streamlit, sqlite",
     "tool-deploy": "streamlit community cloud",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-superstar-vix.jpg"
   },
   {
@@ -146,7 +146,7 @@
     "tool-ecosystem": "go",
     "tool-framework": "hugo",
     "tool-deploy": "gitlab",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-us-etf.jpg"
   },
   {
@@ -161,7 +161,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "gradio",
     "tool-deploy": "Hugging Face",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-us-stock.jpg"
   },
   {
@@ -176,7 +176,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "quarto",
     "tool-deploy": "gitlab",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-us-bond.jpg"
   },
   {
@@ -251,7 +251,7 @@
     "tool-ecosystem": "html",
     "tool-framework": "browser web api",
     "tool-deploy": "github",
-    "filter": "data_static",
+    "filter": "static",
     "image": "screenshot/screen-mini-tools.jpg"
   },
   {
@@ -266,7 +266,7 @@
     "tool-ecosystem": "",
     "tool-framework": "",
     "tool-deploy": "github",
-    "filter": "data_static",
+    "filter": "static",
     "image": "screenshot/screen-mini-design.jpg"
   },
   {
@@ -281,7 +281,7 @@
     "tool-ecosystem": "",
     "tool-framework": "",
     "tool-deploy": "github",
-    "filter": "data_static",
+    "filter": "static",
     "image": "screenshot/screen-digitals.jpg"
   },
   {
@@ -296,7 +296,7 @@
     "tool-ecosystem": "desktop os",
     "tool-framework": "neutralinojs",
     "tool-deploy": "github",
-    "filter": "data_static",
+    "filter": "static",
     "image": "screenshot/screen-diary.jpg"
   },
   {
@@ -311,7 +311,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "quarto",
     "tool-deploy": "gitlab pages",
-    "filter": "data_static",
+    "filter": "static",
     "image": "screenshot/screen-papers.jpg"
   },  
   {
@@ -326,7 +326,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "SSG, hugo, mkdocs, CI/CD",
     "tool-deploy": "gitlab group",
-    "filter": "data_static",
+    "filter": "static",
     "image": "screenshot/screen-books.jpg"
   },  
   {
@@ -341,7 +341,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "parquet, duckdb, fastapi, uvicorn, openbb",
     "tool-deploy": "github",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-data-finance.jpg"
   },
   {
@@ -356,7 +356,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "json, markdown",
     "tool-deploy": "Hugging Face",
-    "filter": "data_dynamic",
+    "filter": "dynamic",
     "image": "screenshot/screen-data-csat-breaker.jpg"
   },
   {
@@ -407,8 +407,8 @@
   {
     "repo": "lab-netlify-eleventy",
     "url": "https://lab-eleventy-libdoc.netlify.app/",
-    "title": "Node.js: Packaging Boilerplate",
-    "description": "Contents MD to HTML (Eleventy + Reveal.js) and TYP to PDF",
+    "title": "Publishing Boilerplate (Node.js)",
+    "description": "Converts MD to HTML (Eleventy + Reveal.js) and TYP to PDF",
     "target-audience": "Tree Structure 방식으로 link 된 md 파일을 구워서 배포하기",
     "desired-impact": "https://eleventy-libdoc.netlify.app/ 따라하기",
     "domain": "technology",

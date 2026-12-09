@@ -1,3 +1,7 @@
+[un-cloak] {
+    display: none;
+}
+
 :root {
     --bauhaus-red: #E63946;
     --bauhaus-yellow: #FFB703;
@@ -186,7 +190,7 @@ html {
     scroll-behavior: smooth;
 }
 
-.gemini-floating-button {
+.llm-floating-button {
     position: fixed;
     bottom: 30px;
     right: 30px;
@@ -204,26 +208,33 @@ html {
     font-family: 'Segoe UI', Roboto, sans-serif;
 }
 
-.gemini-floating-button:hover {
+.llm-floating-button:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 30px rgba(155, 114, 203, 0.2);
     border-color: rgba(155, 114, 203, 0.6);
 }
 
-.gemini-icon {
+.llm-icon {
     width: 28px;
     height: 28px;
     margin-right: 12px;
     display: flex;
     align-items: center;
+    justify-content: center;
+    color: #1f1f1f;
 }
 
-.gemini-text {
+.llm-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.llm-text {
     display: flex;
     flex-direction: column;
 }
 
-.gemini-text .label {
+.llm-text .label {
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -231,32 +242,32 @@ html {
     font-weight: bold;
 }
 
-.gemini-text .title {
+.llm-text .title {
     font-size: 14px;
     color: #1f1f1f;
     font-weight: 600;
     white-space: nowrap;
 }
 
-.gemini-text small {
+.llm-text small {
     font-weight: 400;
     color: #4285F4;
 }
 
 /* 모바일 대응: 화면이 작을 때는 텍스트를 숨기고 아이콘만 보여줄 수도 있습니다. */
 @media (max-width: 480px) {
-    .gemini-floating-button {
+    .llm-floating-button {
         bottom: 20px;
         right: 20px;
         padding: 12px;
     }
 
-    .gemini-text {
+    .llm-text {
         display: none;
         /* 텍스트 숨기기 (선택 사항) */
     }
 
-    .gemini-icon {
+    .llm-icon {
         margin-right: 0;
     }
 }
@@ -431,16 +442,20 @@ html.dark footer p.bg-black {
     color: #111111 !important;
 }
 
-html.dark .gemini-floating-button {
+html.dark .llm-floating-button {
     background: rgba(28, 28, 28, 0.85);
     border-color: rgba(155, 114, 203, 0.5);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
-html.dark .gemini-text .title {
+html.dark .llm-icon {
     color: #F5F5F5;
 }
 
-html.dark .gemini-text .label {
+html.dark .llm-text .title {
+    color: #F5F5F5;
+}
+
+html.dark .llm-text .label {
     color: #AAAAAA;
 }

@@ -171,8 +171,8 @@ let spokeData = [];
 
 const FILTER_THEMES = {
     ai: { type: 'circle', color: '#FFB703' },
-    data_dynamic: { type: 'triangle', color: '#1D3557' },
-    data_static: { type: 'square', color: '#E63946' }
+    dynamic: { type: 'triangle', color: '#1D3557' },
+    static: { type: 'square', color: '#E63946' }
 };
 
 async function fetchData() {
