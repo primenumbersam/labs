@@ -73,7 +73,7 @@
     "tool-deploy": "google sties",
     "filter": "ai",
     "image": "screenshot/screen-google.jpg"
-  },  
+  },
   {
     "repo": "finfluencers-arena",
     "url": "https://script.google.com/macros/s/AKfycbyA0xQyi2ggiB6jRa1O5XtdvJ1u_qEOeWk5PwNGZS9zQUQzo3SuHPx4CAHfSYZsz8Iw/exec",
@@ -103,7 +103,7 @@
     "tool-deploy": "github",
     "filter": "dynamic",
     "image": "screenshot/screen-stock-junk.jpg"
-  },  
+  },
   {
     "repo": "data-finance-us",
     "url": "https://github.com/primenumbersam/data-finance-us/",
@@ -118,7 +118,7 @@
     "tool-deploy": "github",
     "filter": "dynamic",
     "image": "screenshot/screen-data-finance.jpg"
-  },  
+  },
   {
     "repo": "naver-denoised",
     "url": "https://github.com/primenumbersam/naver-denoised",
@@ -223,7 +223,7 @@
     "tool-deploy": "github",
     "filter": "static",
     "image": "screenshot/screen-digitals.jpg"
-  },  
+  },
   {
     "repo": "mini-tools-webapi",
     "url": "https://gitsam.com/mini-tools-webapi/",
@@ -238,7 +238,7 @@
     "tool-deploy": "github",
     "filter": "static",
     "image": "screenshot/screen-mini-tools.jpg"
-  },  
+  },
   {
     "repo": "lab-factory-pdf",
     "url": "https://gitsam.com/lab-factory-pdf",
@@ -343,7 +343,7 @@
     "tool-deploy": "gitlab group",
     "filter": "static",
     "image": "screenshot/screen-books.jpg"
-  },  
+  },
   {
     "repo": "papers",
     "url": "https://papers.gitsam.com",
@@ -433,12 +433,12 @@
     "tool-deploy": "cloudflare",
     "filter": "dynamic",
     "image": "screenshot/screen-lms.jpg"
-  },  
+  },
   {
     "repo": "data-csat-breaker",
     "url": "https://huggingface.co/datasets/primenumbersam/data-csat-breaker",
     "title": "Dataset: CSAT Math",
-    "description": "고3 공통 수학 기출 시험(한국교육과정평가원, 교육청)<br>HF: 표준 JSON LaTex Markdown 형식으로 바꾼 경량 데이터셋",
+    "description": "고3 수능 수학 기출 시험(한국교육과정평가원, 교육청)<br>HF: 표준 LaTex JSON Markdown 형식 경량 데이터셋",
     "target-audience": "",
     "desired-impact": "",
     "domain": "technology",
@@ -478,5 +478,5 @@
     "tool-deploy": "github",
     "filter": "static",
     "image": "screenshot/screen-mini-pdf-compressor.jpg"
-  }  
+  }
 ]
