@@ -73,7 +73,7 @@
     "tool-deploy": "google",
     "filter": "ai",
     "image": "screenshot/screen-finfluencers.jpg"
-  },  
+  },
   {
     "repo": "gdrive-sites",
     "url": "https://sites.gitsam.com/apps",
@@ -88,7 +88,7 @@
     "tool-deploy": "google sties",
     "filter": "ai",
     "image": "screenshot/screen-google.jpg"
-  },          
+  },
   {
     "repo": "naver-denoised",
     "url": "https://github.com/primenumbersam/naver-denoised",
@@ -313,7 +313,7 @@
     "tool-deploy": "gitlab pages",
     "filter": "static",
     "image": "screenshot/screen-papers.jpg"
-  },  
+  },
   {
     "repo": "books",
     "url": "https://books.gitsam.com",
@@ -328,7 +328,7 @@
     "tool-deploy": "gitlab group",
     "filter": "static",
     "image": "screenshot/screen-books.jpg"
-  },  
+  },
   {
     "repo": "data-finance-us",
     "url": "https://github.com/primenumbersam/data-finance-us/",
@@ -345,19 +345,19 @@
     "image": "screenshot/screen-data-finance.jpg"
   },
   {
-    "repo": "data-csat-breaker",
-    "url": "https://huggingface.co/datasets/primenumbersam/data-csat-breaker",
-    "title": "Dataset: CSAT Math",
-    "description": "고3 공통 수학 기출 시험(한국교육과정평가원, 교육청)<br>HF: 표준 JSON LaTex Markdown 형식으로 바꾼 경량 데이터셋",
+    "repo": "lab-stock-junk",
+    "url": "https://gitsam.com/lab-stock-junk",
+    "title": "코스닥 나스닥 잡주 순위",
+    "description": "Kosdaq vs Nasdaq Junk Stocks<br>Github: Sqlite + Python + Hugo",
     "target-audience": "",
     "desired-impact": "",
-    "domain": "technology",
+    "domain": "investment",
     "ai-use-stage": "development",
     "tool-ecosystem": "python",
     "tool-framework": "json, markdown",
-    "tool-deploy": "Hugging Face",
+    "tool-deploy": "github",
     "filter": "dynamic",
-    "image": "screenshot/screen-data-csat-breaker.jpg"
+    "image": "screenshot/screen-stock-junk.jpg"
   },
   {
     "repo": "blog-youtube",
@@ -418,5 +418,65 @@
     "tool-deploy": "netlify",
     "filter": "ai",
     "image": "screenshot/screen-netlify-eleventy.jpg"
+  },
+  {
+    "repo": "lms",
+    "url": "https://github.com/primenumbersam/lms",
+    "title": "금융투자 실전지식 교육 LMS",
+    "description": "호구방지용 초경량 인강 + 쇼핑몰 시스템<br>Cloudflare: Web App, Hono Framework + D1",
+    "target-audience": "강의 자료 생산 비용 및 시간 최소화. 가볍고 관리가 쉬운 강의팔이 시스템이 필요한 1인 강사",
+    "desired-impact": "",
+    "domain": "commerce",
+    "ai-use-stage": "production",
+    "tool-ecosystem": "ai",
+    "tool-framework": "hono, rust",
+    "tool-deploy": "cloudflare",
+    "filter": "dynamic",
+    "image": "screenshot/screen-lms.jpg"
+  },
+  {
+    "repo": "data-csat-breaker",
+    "url": "https://huggingface.co/datasets/primenumbersam/data-csat-breaker",
+    "title": "Dataset: CSAT Math",
+    "description": "고3 공통 수학 기출 시험(한국교육과정평가원, 교육청)<br>HF: 표준 JSON LaTex Markdown 형식으로 바꾼 경량 데이터셋",
+    "target-audience": "",
+    "desired-impact": "",
+    "domain": "technology",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "python",
+    "tool-framework": "json, markdown",
+    "tool-deploy": "Hugging Face",
+    "filter": "dynamic",
+    "image": "screenshot/screen-data-csat-breaker.jpg"
+  },
+  {
+    "repo": "gdrive-appsheet",
+    "url": "https://www.appsheet.com/home/apps",
+    "title": "Barcode Inventory",
+    "description": "브랜드 제품 재고 관리 시스템 (표준 바코드 GTIN-13)",
+    "target-audience": "소규모 브랜드 물류 관리자",
+    "desired-impact": "수기 입력 오류 최소화",
+    "domain": "commerce",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "google",
+    "tool-framework": "google Sheets, AppSheet",
+    "tool-deploy": "google AppSheet",
+    "filter": "dynamic",
+    "image": "screenshot/screen-brand-appsheet.jpg"
+  },
+  {
+    "repo": "mini-pdf-compress-ghostscript",
+    "url": "https://github.com/primenumbersam/mini-pdf-compress-ghostscript",
+    "title": "Mini Local PDF compressor",
+    "description": "Built with Go and ghostscript",
+    "target-audience": "",
+    "desired-impact": "",
+    "domain": "technology",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "go",
+    "tool-framework": "ghostscript",
+    "tool-deploy": "github",
+    "filter": "static",
+    "image": "screenshot/screen-mini-pdf-compressor.jpg"
   }
 ]
