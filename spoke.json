@@ -60,6 +60,21 @@
     "image": "screenshot/screen-mini-bb.jpg"
   },
   {
+    "repo": "gdrive-sites",
+    "url": "https://sites.gitsam.com/apps",
+    "title": "무료 AI 블대리",
+    "description": "무료 구글도구를 활용한 무료 투자자문 기계<br>Google Apps Orchestration",
+    "target-audience": "맞춤형 투자 정보가 필요한 금융시장 투자자",
+    "desired-impact": "소비자용 무료 도구들을 활용한 개인 맞춤형 투자 정보",
+    "domain": "investment",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "google",
+    "tool-framework": "google apps",
+    "tool-deploy": "google sties",
+    "filter": "ai",
+    "image": "screenshot/screen-google.jpg"
+  },  
+  {
     "repo": "finfluencers-arena",
     "url": "https://script.google.com/macros/s/AKfycbyA0xQyi2ggiB6jRa1O5XtdvJ1u_qEOeWk5PwNGZS9zQUQzo3SuHPx4CAHfSYZsz8Iw/exec",
     "title": "경제유튜버 신뢰도 평가",
@@ -75,20 +90,35 @@
     "image": "screenshot/screen-finfluencers.jpg"
   },
   {
-    "repo": "gdrive-sites",
-    "url": "https://sites.gitsam.com/apps",
-    "title": "무료 AI 블대리",
-    "description": "무료 구글도구를 활용한 무료 투자자문 기계<br>Google Apps Orchestration",
-    "target-audience": "맞춤형 투자 정보가 필요한 금융시장 투자자",
-    "desired-impact": "소비자용 무료 도구들을 활용한 개인 맞춤형 투자 정보",
+    "repo": "lab-stock-junk",
+    "url": "https://gitsam.com/lab-stock-junk",
+    "title": "코스닥 나스닥 잡주 순위",
+    "description": "Kosdaq vs Nasdaq Junk Stocks<br>Github: Sqlite + Python + Hugo",
+    "target-audience": "",
+    "desired-impact": "",
     "domain": "investment",
     "ai-use-stage": "development",
-    "tool-ecosystem": "google",
-    "tool-framework": "google apps",
-    "tool-deploy": "google sties",
-    "filter": "ai",
-    "image": "screenshot/screen-google.jpg"
-  },
+    "tool-ecosystem": "python",
+    "tool-framework": "json, markdown",
+    "tool-deploy": "github",
+    "filter": "dynamic",
+    "image": "screenshot/screen-stock-junk.jpg"
+  },  
+  {
+    "repo": "data-finance-us",
+    "url": "https://github.com/primenumbersam/data-finance-us/",
+    "title": "Dataset: US Finance",
+    "description": "Dieted FINSPID & In-progress Dataset<br>Github: US Financial Data Lakehouse",
+    "target-audience": "맞춤형 백엔드 데이터가 필요한 금융시장 투자자 및 분석가",
+    "desired-impact": "",
+    "domain": "investment",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "python",
+    "tool-framework": "parquet, duckdb, fastapi, uvicorn, openbb",
+    "tool-deploy": "github",
+    "filter": "dynamic",
+    "image": "screenshot/screen-data-finance.jpg"
+  },  
   {
     "repo": "naver-denoised",
     "url": "https://github.com/primenumbersam/naver-denoised",
@@ -180,6 +210,36 @@
     "image": "screenshot/screen-us-bond.jpg"
   },
   {
+    "repo": "mini-quant",
+    "url": "https://gitsam.com/mini-quant/",
+    "title": "Mini SFA for Quants",
+    "description": "Artifacts for Client-side Computing",
+    "target-audience": "",
+    "desired-impact": "",
+    "domain": "investment",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "",
+    "tool-framework": "",
+    "tool-deploy": "github",
+    "filter": "static",
+    "image": "screenshot/screen-digitals.jpg"
+  },  
+  {
+    "repo": "mini-tools-webapi",
+    "url": "https://gitsam.com/mini-tools-webapi/",
+    "title": "Mini SFA",
+    "description": "Single File Web App · Zero Build · Privacy",
+    "target-audience": "",
+    "desired-impact": "",
+    "domain": "technology",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "html",
+    "tool-framework": "browser web api",
+    "tool-deploy": "github",
+    "filter": "static",
+    "image": "screenshot/screen-mini-tools.jpg"
+  },  
+  {
     "repo": "lab-factory-pdf",
     "url": "https://gitsam.com/lab-factory-pdf",
     "title": "AI PDF Factory",
@@ -240,21 +300,6 @@
     "image": "screenshot/screen-hyperframes.jpg"
   },
   {
-    "repo": "mini-tools-webapi",
-    "url": "https://gitsam.com/mini-tools-webapi/",
-    "title": "Mini SFA",
-    "description": "Single File Web App · Zero Build · Privacy",
-    "target-audience": "",
-    "desired-impact": "",
-    "domain": "technology",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "html",
-    "tool-framework": "browser web api",
-    "tool-deploy": "github",
-    "filter": "static",
-    "image": "screenshot/screen-mini-tools.jpg"
-  },
-  {
     "repo": "mini-studio",
     "url": "https://gitsam.com/mini-studio/",
     "title": "Mini SFA for Design Studio",
@@ -268,21 +313,6 @@
     "tool-deploy": "github",
     "filter": "static",
     "image": "screenshot/screen-mini-design.jpg"
-  },
-  {
-    "repo": "mini-quant",
-    "url": "https://gitsam.com/mini-quant/",
-    "title": "Mini SFA for Quants",
-    "description": "Artifacts for Client-side Computing",
-    "target-audience": "",
-    "desired-impact": "",
-    "domain": "investment",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "",
-    "tool-framework": "",
-    "tool-deploy": "github",
-    "filter": "static",
-    "image": "screenshot/screen-digitals.jpg"
   },
   {
     "repo": "mini-local-diary",
@@ -300,21 +330,6 @@
     "image": "screenshot/screen-diary.jpg"
   },
   {
-    "repo": "papers",
-    "url": "https://papers.gitsam.com",
-    "title": "Publish-Papers at Gitlab",
-    "description": "공개 연구논문. HTML with Quarto's liberate programming, PDF rendering with Typst",
-    "target-audience": "금융, 경제, 수학 연구자",
-    "desired-impact": "연구논문 무료 공개",
-    "domain": "investment",
-    "ai-use-stage": "production",
-    "tool-ecosystem": "python",
-    "tool-framework": "quarto",
-    "tool-deploy": "gitlab pages",
-    "filter": "static",
-    "image": "screenshot/screen-papers.jpg"
-  },
-  {
     "repo": "books",
     "url": "https://books.gitsam.com",
     "title": "Publish-Books at Gitlab",
@@ -328,36 +343,21 @@
     "tool-deploy": "gitlab group",
     "filter": "static",
     "image": "screenshot/screen-books.jpg"
-  },
+  },  
   {
-    "repo": "data-finance-us",
-    "url": "https://github.com/primenumbersam/data-finance-us/",
-    "title": "Dataset: US Finance",
-    "description": "Dieted FINSPID & In-progress Dataset<br>Github: US Financial Data Lakehouse",
-    "target-audience": "맞춤형 백엔드 데이터가 필요한 금융시장 투자자 및 분석가",
-    "desired-impact": "",
+    "repo": "papers",
+    "url": "https://papers.gitsam.com",
+    "title": "Publish-Papers at Gitlab",
+    "description": "공개 연구논문. HTML with Quarto's liberate programming, PDF rendering with Typst",
+    "target-audience": "금융, 경제, 수학 연구자",
+    "desired-impact": "연구논문 무료 공개",
     "domain": "investment",
-    "ai-use-stage": "development",
+    "ai-use-stage": "production",
     "tool-ecosystem": "python",
-    "tool-framework": "parquet, duckdb, fastapi, uvicorn, openbb",
-    "tool-deploy": "github",
-    "filter": "dynamic",
-    "image": "screenshot/screen-data-finance.jpg"
-  },
-  {
-    "repo": "lab-stock-junk",
-    "url": "https://gitsam.com/lab-stock-junk",
-    "title": "코스닥 나스닥 잡주 순위",
-    "description": "Kosdaq vs Nasdaq Junk Stocks<br>Github: Sqlite + Python + Hugo",
-    "target-audience": "",
-    "desired-impact": "",
-    "domain": "investment",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "python",
-    "tool-framework": "json, markdown",
-    "tool-deploy": "github",
-    "filter": "dynamic",
-    "image": "screenshot/screen-stock-junk.jpg"
+    "tool-framework": "quarto",
+    "tool-deploy": "gitlab pages",
+    "filter": "static",
+    "image": "screenshot/screen-papers.jpg"
   },
   {
     "repo": "blog-youtube",
@@ -416,7 +416,7 @@
     "tool-ecosystem": "js",
     "tool-framework": "eleventy ssg",
     "tool-deploy": "netlify",
-    "filter": "ai",
+    "filter": "static",
     "image": "screenshot/screen-netlify-eleventy.jpg"
   },
   {
@@ -433,7 +433,7 @@
     "tool-deploy": "cloudflare",
     "filter": "dynamic",
     "image": "screenshot/screen-lms.jpg"
-  },
+  },  
   {
     "repo": "data-csat-breaker",
     "url": "https://huggingface.co/datasets/primenumbersam/data-csat-breaker",
@@ -478,5 +478,5 @@
     "tool-deploy": "github",
     "filter": "static",
     "image": "screenshot/screen-mini-pdf-compressor.jpg"
-  }
+  }  
 ]
