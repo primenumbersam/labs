@@ -3,7 +3,7 @@
     "repo": "game",
     "url": "https://game.primenumbersam.workers.dev/",
     "title": "언어유희·잡다상식·감정위로",
-    "description": "Edu-tainment: 아재의 두뇌운동 보상 웹게임<br>Cloudflare/Tailscale: PWA/Capacitor (TypeScript + Vite + PreAct)",
+    "description": "Edu-tainment: 아재의 두뇌운동 보상 웹게임<br>Cloudflare: PWA(TypeScript + Vite + PreAct) + Capacitor + Tailscale",
     "target-audience": "",
     "desired-impact": "",
     "domain": "technology",
@@ -18,7 +18,7 @@
     "repo": "quant",
     "url": "https://primenumbersam.pages.dev",
     "title": "Quant: 투기모형 자료·학습·검증·실행",
-    "description": "KIS 전용 무환각, 일관성, 저비용, 초고속, 초경량 서버<br>c.f. LEAN, Freqtrade, Hummingbot, NautilusT<br>Go: DB + Lab + Bot Server (Deterministic)",
+    "description": "KIS 전용, 다중자산 국면별, 초고속, 초경량 서버<br>c.f. Freqtrade, NautilusT, 무환각, 일관성, 저비용<br>Go: DB + Lab + Bot Server (Deterministic)",
     "target-audience": "",
     "desired-impact": "국면탐지·패턴탐색·가설검증",
     "domain": "investment",
@@ -30,10 +30,10 @@
     "image": "screenshot/screen-quant.webp"
   },
   {
-    "repo": "mini-trading-diary",
+    "repo": "mini-diary-trading",
     "url": "https://github.com/primenumbersam/mini-diary-trading",
     "title": "Mini Trading Solution",
-    "description": "Bybit V5 전용 매매 계획+실행+복기<br>c.f. tradesviz,  tradervue<br>Local + GCP: FastAPI/HTMX/js + SQLite",
+    "description": "Bybit V5 전용, 동일비중 기술적 매매 계획+실행+복기<br>c.f. LEAN, Hummingbot, tradesviz, tradervue<br>Local + GCP: FastAPI/HTMX/js + SQLite",
     "target-audience": "주관적 예측의 체계적 복기가 필요한 금융시장 투자자 및 분석가",
     "desired-impact": "Alternative to tradesviz,  tradervue",
     "domain": "investment",
@@ -315,7 +315,7 @@
     "image": "screenshot/screen-mini-design.jpg"
   },
   {
-    "repo": "mini-local-diary",
+    "repo": "mini-diary-local",
     "url": "https://github.com/primenumbersam/mini-diary-local",
     "title": "Mini Diary for Privacy",
     "description": "초경량 포터블 데스크톱 일기장<br>Desktop App, Python + neutralinojs",
