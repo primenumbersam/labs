@@ -33,7 +33,7 @@
     "repo": "mini-trading-diary",
     "url": "https://github.com/primenumbersam/mini-diary-trading",
     "title": "Mini Diary for Trading",
-    "description": "매매 계획+복기 일지 (다중자산, 일봉)<br>c.f. tradesviz,  tradervue<br>Docker Containered App, FastAPI + HTMX/js",
+    "description": "매매 계획+복기 일지 SaaS (다중자산, 일봉)<br>c.f. tradesviz,  tradervue<br>Cloud Run + Supabase: FastAPI + HTMX/js",
     "target-audience": "주관적 예측의 체계적 복기가 필요한 금융시장 투자자 및 분석가",
     "desired-impact": "Alternative to tradesviz,  tradervue",
     "domain": "investment",
@@ -48,7 +48,7 @@
     "repo": "mini-bb",
     "url": "https://mini-bb.vercel.app",
     "title": "Mini Browser Board",
-    "description": "정리광(Neat Freaks)을 위한 시작페이지<br>c.f. Start.me, Chrome Start Tab, Google Keep<br>Supabase + Vercel: sql + TypeScript",
+    "description": "정리광(Neat Freaks)을 위한 시작페이지<br>c.f. Start.me, Chrome Start Tab, Google Keep<br>Vercel + Supabase: TypeScript + SQL",
     "target-audience": "",
     "desired-impact": "Ordering OCD relief",
     "domain": "production",
@@ -101,7 +101,7 @@
     "tool-ecosystem": "sheets, gas",
     "tool-framework": "",
     "tool-deploy": "google",
-    "filter": "dynamic",
+    "filter": "static",
     "image": "screenshot/screen-junk-kind.jpg"
   },
   {
@@ -116,7 +116,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "json, markdown",
     "tool-deploy": "github",
-    "filter": "dynamic",
+    "filter": "static",
     "image": "screenshot/screen-stock-junk.jpg"
   },
   {
@@ -146,14 +146,14 @@
     "tool-ecosystem": "go",
     "tool-framework": "hugo",
     "tool-deploy": "gitlab",
-    "filter": "dynamic",
+    "filter": "static",
     "image": "screenshot/screen-us-etf.jpg"
   },
   {
     "repo": "lab-pfo-stock",
     "url": "https://lab-pfo-stock-234547926509.us-central1.run.app/",
     "title": "US Stock Valuations",
-    "description": "Absolute DCF, Relative Multiples, Optimism Bias<br> c.f. <a href=\"https://primenumbersam-lab.streamlit.app\" target=\"_blank\" class=\"underline hover:text-black\">Streamlit CC Boilerplate</a><br>Google Cloud Run: Docker Containered App",
+    "description": "Absolute DCF, Relative Multiples, Optimism Bias<br> c.f. <a href=\"https://primenumbersam-lab.streamlit.app\" target=\"_blank\" class=\"underline hover:text-black\">Streamlit CC Boilerplate</a><br>Cloud Run + Turso: Dockered Python + SQLite",
     "target-audience": "",
     "desired-impact": "",
     "domain": "investment",
@@ -176,7 +176,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "quarto",
     "tool-deploy": "gitlab",
-    "filter": "dynamic",
+    "filter": "static",
     "image": "screenshot/screen-us-bond.jpg"
   },
   {
@@ -446,7 +446,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "parquet, duckdb, fastapi, uvicorn, openbb",
     "tool-deploy": "github",
-    "filter": "dynamic",
+    "filter": "static",
     "image": "screenshot/screen-data-finance.jpg"
   },
   {
@@ -461,7 +461,7 @@
     "tool-ecosystem": "python",
     "tool-framework": "json, markdown",
     "tool-deploy": "Hugging Face",
-    "filter": "dynamic",
+    "filter": "static",
     "image": "screenshot/screen-data-csat-breaker.jpg"
   },
   {
