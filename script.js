@@ -146,7 +146,7 @@ let synth = null;
 function ensureAudio() {
   if (typeof Tone === 'undefined') return null;
   if (Tone.context.state !== 'running') {
-    Tone.start().catch(() => {});
+    Tone.start().catch(() => { });
   }
   if (!synth) {
     synth = new Tone.PolySynth(Tone.Synth, {
@@ -182,16 +182,21 @@ let lwChart = null;
 let anchorSeries = null;
 let priceSeries = null;
 let volumeSeries = null;
+let chartResizeObserver = null;
 
 function initChart() {
+  if (chartResizeObserver) {
+    chartResizeObserver.disconnect();
+    chartResizeObserver = null;
+  }
   if (lwChart) {
     lwChart.remove();
     lwChart = null;
   }
   const isDark = document.documentElement.classList.contains('dark');
   lwChart = LightweightCharts.createChart(lwChartContainer, {
-    width: lwChartContainer.clientWidth,
-    height: lwChartContainer.clientHeight,
+    width: lwChartContainer.clientWidth || 300,
+    height: lwChartContainer.clientHeight || 420,
     layout: {
       background: { color: isDark ? '#0e0e0e' : '#ffffff' },
       textColor: isDark ? '#f5f5f5' : '#0a0a0a'
@@ -238,6 +243,19 @@ function initChart() {
   volumeSeries.priceScale().applyOptions({
     scaleMargins: { top: 0.75, bottom: 0 }
   });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    chartResizeObserver = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!lwChart || !entry) return;
+      const { width, height } = entry.contentRect;
+      if (width > 0 && height > 0) {
+        lwChart.applyOptions({ width: Math.floor(width), height: Math.floor(height) });
+        lwChart.timeScale().fitContent();
+      }
+    });
+    chartResizeObserver.observe(lwChartContainer);
+  }
 }
 
 function applyChartTheme() {
@@ -546,11 +564,11 @@ function toggleRunPause() {
         playSound('win');
       } else if (isLdw) {
         lastPayoutAmt.style.color = '#d97706';
-        lastPayoutDesc.textContent = `LDW(부분 환급): 하락 봉이지만 최악은 아니어서 지급`;
+        lastPayoutDesc.textContent = `하락 봉: 부분 환급`;
         playSound('ldw');
       } else {
         lastPayoutAmt.style.color = 'var(--accent-red)';
-        lastPayoutDesc.textContent = `최대 하락 봉(꽝): 환급 $0`;
+        lastPayoutDesc.textContent = `최대 하락 봉: 꽝`;
         playSound('miss');
       }
 
@@ -601,41 +619,41 @@ window.addEventListener('resize', () => {
 let spokeData = [];
 
 const FILTER_THEMES = {
-    ai: { type: 'circle', color: '#FFB703' },
-    dynamic: { type: 'triangle', color: '#1D3557' },
-    static: { type: 'square', color: '#E63946' }
+  ai: { type: 'circle', color: '#FFB703' },
+  dynamic: { type: 'triangle', color: '#1D3557' },
+  static: { type: 'square', color: '#E63946' }
 };
 
 async function fetchData() {
-    try {
-        const response = await fetch('spoke.json');
-        spokeData = await response.json();
-        renderCards();
-    } catch (error) {
-        console.error('Error loading spoke data:', error);
-    }
+  try {
+    const response = await fetch('spoke.json');
+    spokeData = await response.json();
+    renderCards();
+  } catch (error) {
+    console.error('Error loading spoke data:', error);
+  }
 }
 
 function renderCards(filter = 'all') {
-    const grid = document.getElementById('card-grid');
-    grid.innerHTML = '';
-    const filteredData = filter === 'all' ? spokeData : spokeData.filter(item => item.filter === filter);
+  const grid = document.getElementById('card-grid');
+  grid.innerHTML = '';
+  const filteredData = filter === 'all' ? spokeData : spokeData.filter(item => item.filter === filter);
 
-    filteredData.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.className = 'bauhaus-card bauhaus-border h-full flex flex-col bg-white group';
+  filteredData.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'bauhaus-card bauhaus-border h-full flex flex-col bg-white group';
 
-        const theme = FILTER_THEMES[item.filter] || { type: 'square', color: '#111111' };
-        const shapeType = item.type || theme.type;
-        const shapeColor = item.color || theme.color;
+    const theme = FILTER_THEMES[item.filter] || { type: 'square', color: '#111111' };
+    const shapeType = item.type || theme.type;
+    const shapeColor = item.color || theme.color;
 
-        let shapeHtml = '';
-        const shapeSize = 'w-7 h-7 sm:w-8 h-8';
-        if (shapeType === 'circle') shapeHtml = `<div class="${shapeSize} rounded-full circle bauhaus-border" style="background-color: ${shapeColor}"></div>`;
-        else if (shapeType === 'square') shapeHtml = `<div class="${shapeSize} square" style="background-color: ${shapeColor}"></div>`;
-        else shapeHtml = `<div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-b-[24px]" style="border-bottom-color: ${shapeColor}"></div>`;
+    let shapeHtml = '';
+    const shapeSize = 'w-7 h-7 sm:w-8 h-8';
+    if (shapeType === 'circle') shapeHtml = `<div class="${shapeSize} rounded-full circle bauhaus-border" style="background-color: ${shapeColor}"></div>`;
+    else if (shapeType === 'square') shapeHtml = `<div class="${shapeSize} square" style="background-color: ${shapeColor}"></div>`;
+    else shapeHtml = `<div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-b-[24px]" style="border-bottom-color: ${shapeColor}"></div>`;
 
-        card.innerHTML = `
+    card.innerHTML = `
             <div class="aspect-square w-full bauhaus-border border-t-0 border-l-0 border-r-0 bg-[#F5F5F5] relative overflow-hidden">
                 ${item.image ? `<img src="${item.image}" class="absolute inset-0 w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" alt="${item.title}">` : ''}
                 <div class="absolute inset-0 thumb-grid"></div>
@@ -652,42 +670,42 @@ function renderCards(filter = 'all') {
                 </div>
             </div>
         `;
-        grid.appendChild(card);
-    });
+    grid.appendChild(card);
+  });
 }
 
 // Event Listeners for Filters
 document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const category = btn.dataset.category;
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+  btn.addEventListener('click', () => {
+    const category = btn.dataset.category;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
 
-        // Sync mobile dropdown
-        document.getElementById('mobile-filter').value = category;
+    // Sync mobile dropdown
+    document.getElementById('mobile-filter').value = category;
 
-        renderCards(category);
-    });
+    renderCards(category);
+  });
 });
 
 document.getElementById('mobile-filter').addEventListener('change', (e) => {
-    const category = e.target.value;
+  const category = e.target.value;
 
-    // Sync desktop buttons
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.category === category);
-    });
+  // Sync desktop buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.category === category);
+  });
 
-    renderCards(category);
+  renderCards(category);
 });
 
 function toggleTheme() {
-    const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    applyChartTheme();
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  applyChartTheme();
 }
 
 window.addEventListener('load', () => {
-    prepareReplay();
-    fetchData();
+  prepareReplay();
+  fetchData();
 });
