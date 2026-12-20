@@ -1,170 +1,601 @@
-/* --- SOUND EFFECTS --- */
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-function playSound(freq, type, duration) {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
+/**
+ * 1. Deterministic PRNG & Box-Muller Normal Generator
+ *    So the 6 GBM regimes are reproducible and match the requested market types.
+ */
+function createRng(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
 }
 
-/* --- GAME LOGIC --- */
-const SYMBOLS = [
-    { id: 'jackpot', char: '💎', value: 100, weight: 2 },
-    { id: 'seven', char: '7️⃣', value: 50, weight: 5 },
-    { id: 'star', char: '⭐', value: 20, weight: 10 },
-    { id: 'bell', char: '🔔', value: 10, weight: 15 },
-    { id: 'cherry', char: '🍒', value: 5, weight: 25 },
-    { id: 'lemon', char: '🍋', value: 2, weight: 43 },
-];
-
-let balance = 5000;
-let bet = 10;
-let isSpinning = false;
-let turboMode = false;
-let autoSpin = false;
-let currentReels = [[], [], []];
-
-const displayBalance = document.getElementById('balance');
-const displayBet = document.getElementById('bet-display');
-const displayWin = document.getElementById('win-display');
-const spinBtn = document.getElementById('spin-btn');
-
-function getRandomSymbol() {
-    const totalWeight = SYMBOLS.reduce((acc, s) => acc + s.weight, 0);
-    let random = Math.random() * totalWeight;
-    for (const s of SYMBOLS) {
-        if (random < s.weight) return s;
-        random -= s.weight;
-    }
-    return SYMBOLS[SYMBOLS.length - 1];
+function randn(rng) {
+  const u1 = Math.max(rng(), 1e-7);
+  const u2 = rng();
+  return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
 }
 
-function initGame() {
-    for (let i = 0; i < 3; i++) {
-        currentReels[i] = [getRandomSymbol(), getRandomSymbol(), getRandomSymbol()];
-        renderReel(i);
-    }
+/**
+ * 2. GBM Dataset Generator (24 bars: t = 0..24 => 24 returns)
+ *    dS/S = mu * dt + sigma * sqrt(dt) * Z
+ */
+function generateGBM({ seed, s0, mu, sigma, volBase, volNoise, dt = 1 / 24, n = 24 }) {
+  const rng = createRng(seed);
+  const closes = [s0];
+  const volumes = [];
+  let s = s0;
+
+  for (let i = 0; i < n; i++) {
+    const z = randn(rng);
+    const ret = (mu - 0.5 * sigma * sigma) * dt + sigma * Math.sqrt(dt) * z;
+    s = s * Math.exp(ret);
+    closes.push(Number(s.toFixed(2)));
+
+    // Volume loosely correlated with absolute price shock
+    const shock = Math.abs(z);
+    const v = Math.max(10, volBase * (0.65 + 0.7 * shock + volNoise * rng()));
+    volumes.push(Math.round(v));
+  }
+  return { closes, volumes };
 }
 
-function renderReel(reelIdx) {
-    const reelEl = document.getElementById(`reel-${reelIdx}`);
-    reelEl.innerHTML = currentReels[reelIdx].map(sym => `
-        <div class="symbol">${sym.char}</div>
-    `).join('');
+/**
+ * 6 Dataset Combinations (3 Tickers x 2 Windows):
+ *  - 상승장 (Uptrend):      AAPL_M / 1H
+ *  - 폭등장 (Hyper Rally):  BTC_M  / 1D
+ *  - 하락장 (Downtrend):    KOSPI_M/ 1H
+ *  - 폭락장 (Crash):        BTC_M  / 1H
+ *  - 횡보장 1 (Sideways A): AAPL_M / 1D
+ *  - 횡보장 2 (Sideways B): KOSPI_M/ 1D
+ */
+const DATASETS = {
+  'AAPL_M_1H': {
+    label: '상승장 · UPTREND',
+    badgeColor: '#16a34a',
+    ...generateGBM({ seed: 101, s0: 190, mu: 0.14, sigma: 0.08, volBase: 1200, volNoise: 0.9 })
+  },
+  'AAPL_M_1D': {
+    label: '횡보장 1 · SIDEWAYS',
+    badgeColor: '#f4b41a',
+    ...generateGBM({ seed: 202, s0: 190, mu: 0.005, sigma: 0.07, volBase: 4500, volNoise: 1.1 })
+  },
+  'BTC_M_1H': {
+    label: '폭락장 · CRASH',
+    badgeColor: '#e53945',
+    ...generateGBM({ seed: 303, s0: 68000, mu: -0.34, sigma: 0.16, volBase: 8200, volNoise: 1.5 })
+  },
+  'BTC_M_1D': {
+    label: '폭등장 · HYPER RALLY',
+    badgeColor: '#16a34a',
+    ...generateGBM({ seed: 404, s0: 62000, mu: 0.42, sigma: 0.19, volBase: 15000, volNoise: 1.4 })
+  },
+  'KOSPI_M_1H': {
+    label: '하락장 · DOWNTREND',
+    badgeColor: '#e53945',
+    ...generateGBM({ seed: 505, s0: 2650, mu: -0.15, sigma: 0.075, volBase: 3100, volNoise: 0.8 })
+  },
+  'KOSPI_M_1D': {
+    label: '횡보장 2 · CHOPPY RANGE',
+    badgeColor: '#f4b41a',
+    ...generateGBM({ seed: 606, s0: 2650, mu: 0.01, sigma: 0.11, volBase: 6200, volNoise: 1.2 })
+  }
+};
+
+// Slot Symbols & Pre-sorted Percentile Mapping
+const SYMBOLS = ['💀', '🍒', '🍋', '🔔', '💎'];
+function pickReelsByPercentile(pct) {
+  if (pct <= 0.08) return ['💀', '🍒', '🍋']; // Worst / Max Drop -> Miss
+  if (pct <= 0.30) return ['🍒', '🍒', '💀']; // Small LDW
+  if (pct <= 0.55) return ['🍋', '🍋', '🍒']; // Medium LDW
+  if (pct <= 0.78) return ['🍋', '🍋', '🍋']; // Break-even / Mild Gain
+  if (pct <= 0.92) return ['🔔', '🔔', '🔔']; // Strong Gain
+  return ['💎', '💎', '💎'];                  // Top Percentile Jackpot
 }
 
-function changeBet(val) {
-    if (isSpinning) return;
-    bet = Math.max(10, Math.min(balance, bet + val));
-    displayBet.innerText = `$${bet}`;
-    playSound(300, 'sine', 0.1);
+// App State
+let initialCapital = 10000;
+let totalReplaySec = 15;
+let isRunning = false;
+let isPaused = false;
+let timerIds = [];
+let reelIntervalId = null;
+
+// Persistent Replay Cursor State (for Pause/Resume)
+let replayState = {
+  index: 0,
+  balance: 10000,
+  peakEquity: 10000,
+  maxDd: 0,
+  elapsedMs: 0,
+  cumSimpleRet: 0
+};
+
+// DOM References
+const tickerSelect = document.getElementById('tickerSelect');
+const windowSelect = document.getElementById('windowSelect');
+const durationRange = document.getElementById('durationRange');
+const durationVal = document.getElementById('durationVal');
+const capMinus = document.getElementById('capMinus');
+const capPlus = document.getElementById('capPlus');
+const capDisplay = document.getElementById('capDisplay');
+const runBtn = document.getElementById('runBtn');
+const resetBtn = document.getElementById('resetBtn');
+
+const lwChartContainer = document.getElementById('lwChartContainer');
+const barTooltip = document.getElementById('barTooltip');
+const stdReturn = document.getElementById('stdReturn');
+const stdEquity = document.getElementById('stdEquity');
+const stdMdd = document.getElementById('stdMdd');
+const stdRelVol = document.getElementById('stdRelVol');
+
+const reelsWrap = document.getElementById('reelsWrap');
+const reelCols = Array.from(document.querySelectorAll('.reel-col'));
+const slotBalance = document.getElementById('slotBalance');
+const slotBet = document.getElementById('slotBet');
+const betPctLabel = document.getElementById('betPctLabel');
+const slotStatusBadge = document.getElementById('slotStatusBadge');
+const payoutBanner = document.getElementById('payoutBanner');
+const lastPayoutDesc = document.getElementById('lastPayoutDesc');
+const lastPayoutAmt = document.getElementById('lastPayoutAmt');
+
+/**
+ * Tone.js Synthesizer Helpers (Always Enabled, No External URLs)
+ */
+let synth = null;
+function ensureAudio() {
+  if (typeof Tone === 'undefined') return null;
+  if (Tone.context.state !== 'running') {
+    Tone.start().catch(() => {});
+  }
+  if (!synth) {
+    synth = new Tone.PolySynth(Tone.Synth, {
+      oscillator: { type: 'triangle' },
+      envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.15 }
+    }).toDestination();
+    synth.volume.value = -10;
+  }
+  return synth;
 }
 
-async function handleSpin() {
-    if (isSpinning || balance < bet) {
-        if (autoSpin) toggleAuto();
-        return;
-    }
+function playSound(type) {
+  const s = ensureAudio();
+  if (!s) return;
+  const now = Tone.now();
+  if (type === 'tick') {
+    s.triggerAttackRelease('C5', '32n', now);
+  } else if (type === 'win') {
+    s.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '16n', now);
+  } else if (type === 'ldw') {
+    s.triggerAttackRelease(['E4', 'G4'], '16n', now);
+  } else if (type === 'miss') {
+    s.triggerAttackRelease('A2', '16n', now);
+  } else if (type === 'done') {
+    s.triggerAttackRelease(['C5', 'G5', 'C6'], '8n', now);
+  }
+}
 
-    isSpinning = true;
-    balance -= bet;
-    updateUI();
+/**
+ * Lightweight Charts Initialization (Candlestick + Single-Color Volume Histogram)
+ */
+let lwChart = null;
+let anchorSeries = null;
+let priceSeries = null;
+let volumeSeries = null;
 
-    displayWin.style.opacity = '0';
-    document.querySelectorAll('.symbol').forEach(s => s.classList.remove('winning-symbol'));
-    document.getElementById('slot-reels').classList.add('spinning');
+function initChart() {
+  if (lwChart) {
+    lwChart.remove();
+    lwChart = null;
+  }
+  const isDark = document.documentElement.classList.contains('dark');
+  lwChart = LightweightCharts.createChart(lwChartContainer, {
+    width: lwChartContainer.clientWidth,
+    height: lwChartContainer.clientHeight,
+    layout: {
+      background: { color: isDark ? '#0e0e0e' : '#ffffff' },
+      textColor: isDark ? '#f5f5f5' : '#0a0a0a'
+    },
+    grid: {
+      vertLines: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' },
+      horzLines: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' }
+    },
+    rightPriceScale: { borderColor: isDark ? '#f5f5f5' : '#0a0a0a' },
+    timeScale: { borderColor: isDark ? '#f5f5f5' : '#0a0a0a' }
+  });
 
-    const spinDuration = turboMode ? 300 : 1000;
-    const delays = turboMode ? [0, 40, 80] : [0, 200, 400];
+  // Invisible anchor series to lock X-axis (all frames) and Y-axis (full price range) from t=0
+  anchorSeries = lwChart.addLineSeries({
+    color: 'rgba(0,0,0,0)',
+    lineWidth: 1,
+    priceLineVisible: false,
+    lastValueVisible: false,
+    crosshairMarkerVisible: false
+  });
 
-    const spinPromises = delays.map((delay, i) => {
-        return new Promise(resolve => {
-            setTimeout(() => {
-                const interval = setInterval(() => {
-                    currentReels[i] = [getRandomSymbol(), getRandomSymbol(), getRandomSymbol()];
-                    renderReel(i);
-                    playSound(120 + (i * 40), 'square', 0.04);
-                }, 70);
+  priceSeries = lwChart.addCandlestickSeries({
+    upColor: '#16a34a',
+    downColor: '#e53945',
+    borderUpColor: '#16a34a',
+    borderDownColor: '#e53945',
+    wickUpColor: '#16a34a',
+    wickDownColor: '#e53945'
+  });
 
-                setTimeout(() => {
-                    clearInterval(interval);
-                    currentReels[i] = [getRandomSymbol(), getRandomSymbol(), getRandomSymbol()];
-                    renderReel(i);
-                    playSound(250, 'sine', 0.15);
-                    resolve();
-                }, spinDuration);
-            }, delay);
-        });
+  volumeSeries = lwChart.addHistogramSeries({
+    color: 'rgba(115, 115, 115, 0.45)',
+    priceFormat: { type: 'volume' },
+    priceScaleId: '',
+    autoscaleInfoProvider: () => prepared ? {
+      priceRange: { minValue: 0, maxValue: prepared.maxVolume }
+    } : null
+  });
+
+  lwChart.priceScale('right').applyOptions({
+    scaleMargins: { top: 0.08, bottom: 0.25 }
+  });
+
+  volumeSeries.priceScale().applyOptions({
+    scaleMargins: { top: 0.75, bottom: 0 }
+  });
+}
+
+function applyChartTheme() {
+  if (!lwChart || !priceSeries) return;
+  const isDark = document.documentElement.classList.contains('dark');
+  lwChart.applyOptions({
+    layout: {
+      background: { color: isDark ? '#0e0e0e' : '#ffffff' },
+      textColor: isDark ? '#f5f5f5' : '#0a0a0a'
+    },
+    grid: {
+      vertLines: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' },
+      horzLines: { color: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' }
+    },
+    rightPriceScale: { borderColor: isDark ? '#f5f5f5' : '#0a0a0a' },
+    timeScale: { borderColor: isDark ? '#f5f5f5' : '#0a0a0a' }
+  });
+}
+
+
+
+function fmtMoney(v) {
+  const sign = v < 0 ? '-' : '';
+  return sign + '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+}
+
+function getCurrentDatasetKey() {
+  return `${tickerSelect.value}_${windowSelect.value}`;
+}
+
+let prepared = null;
+let currentStep = 0;
+
+/**
+ * 3. Pre-calculate Replay Metrics (Look-ahead Normalization)
+ */
+function prepareReplay() {
+  stopAllTimers();
+  isRunning = false;
+  isPaused = false;
+
+  const key = getCurrentDatasetKey();
+  const ds = DATASETS[key];
+  const { closes, volumes } = ds;
+  const n = volumes.length;
+
+  const returns = [];
+  for (let i = 1; i <= n; i++) {
+    returns.push((closes[i] - closes[i - 1]) / closes[i - 1]);
+  }
+
+  const rMin = Math.min(...returns);
+  const effectiveFloor = rMin < 0 ? rMin : -0.005;
+  const betPerSpin = initialCapital * Math.abs(effectiveFloor);
+  const payouts = returns.map((r) => Math.max(0, initialCapital * (r - effectiveFloor)));
+
+  const sorted = [...payouts].sort((a, b) => a - b);
+  const percentiles = payouts.map((p) => {
+    const idx = sorted.indexOf(p);
+    return n > 1 ? idx / (n - 1) : 0.5;
+  });
+
+  const totalVol = volumes.reduce((a, b) => a + b, 0);
+  const rawWeights = volumes.map((v) => v / totalVol);
+  const clamped = rawWeights.map((w) => Math.min(Math.max(w, 0.022), 0.11));
+  const clampedSum = clamped.reduce((a, b) => a + b, 0);
+  // Reserve 300ms pause per bar after landing
+  const pausePerBarMs = 300;
+  const totalSpinMs = Math.max(4000, totalReplaySec * 1000 - n * pausePerBarMs);
+  const durationsMs = clamped.map((w) => (w / clampedSum) * totalSpinMs);
+
+  // Synthetic OHLC bars derived from close path so bar chart looks authentic
+  const bars = [];
+  for (let i = 1; i <= n; i++) {
+    const open = closes[i - 1];
+    const close = closes[i];
+    const spread = Math.abs(close - open) * 0.35 + Math.max(open, close) * 0.002;
+    const high = Math.max(open, close) + spread;
+    const low = Math.min(open, close) - spread;
+    bars.push({ open, high, low, close });
+  }
+
+  // Synthetic Unix timestamps (1H or 1D steps) for Lightweight Charts
+  const stepSec = windowSelect.value === '1H' ? 3600 : 86400;
+  const baseTime = Math.floor(Date.now() / 1000) - n * stepSec;
+  const times = Array.from({ length: n + 1 }, (_, i) => baseTime + i * stepSec);
+  const minPrice = Math.min(closes[0], ...bars.map((b) => b.low));
+  const maxPrice = Math.max(closes[0], ...bars.map((b) => b.high));
+  const maxVolume = Math.max(...volumes);
+
+  prepared = {
+    ...ds,
+    n,
+    bars,
+    times,
+    minPrice,
+    maxPrice,
+    maxVolume,
+    returns,
+    rawWeights,
+    rMin: effectiveFloor,
+    betPerSpin,
+    payouts,
+    percentiles,
+    durationsMs,
+    pausePerBarMs
+  };
+
+  slotBet.textContent = fmtMoney(betPerSpin);
+  betPctLabel.textContent = `${(effectiveFloor * 100).toFixed(2)}%`;
+
+  resetView();
+}
+
+function stopAllTimers() {
+  timerIds.forEach(clearTimeout);
+  timerIds = [];
+  if (reelIntervalId) {
+    clearInterval(reelIntervalId);
+    reelIntervalId = null;
+  }
+}
+
+function setControlsLocked(locked) {
+  tickerSelect.disabled = locked;
+  windowSelect.disabled = locked;
+  durationRange.disabled = locked;
+  capMinus.disabled = locked;
+  capPlus.disabled = locked;
+}
+
+function resetView() {
+  stopAllTimers();
+  isRunning = false;
+  isPaused = false;
+  currentStep = 0;
+
+  replayState = {
+    index: 0,
+    balance: initialCapital,
+    peakEquity: initialCapital,
+    maxDd: 0,
+    elapsedMs: 0,
+    cumSimpleRet: 0
+  };
+
+  setControlsLocked(false);
+  runBtn.textContent = 'RUN';
+  runBtn.disabled = false;
+
+  stdReturn.textContent = '0.00%';
+  stdReturn.style.color = 'var(--fg)';
+  stdEquity.textContent = fmtMoney(initialCapital);
+  stdMdd.textContent = '0.00%';
+  stdRelVol.textContent = '0.0%';
+  barTooltip.textContent = `Bar 0 / ${prepared.n} · Ready`;
+
+  slotBalance.textContent = fmtMoney(initialCapital);
+  slotStatusBadge.textContent = 'READY';
+  slotStatusBadge.style.backgroundColor = 'transparent';
+  slotStatusBadge.style.color = 'var(--fg)';
+  lastPayoutDesc.textContent = 'Last Spin Payout';
+  lastPayoutAmt.textContent = '$0';
+  lastPayoutAmt.style.color = 'var(--fg)';
+
+  initChart();
+  if (priceSeries && prepared) {
+    // Lock full final-frame canvas (all timestamps + full price range) from t = 0
+    const anchorData = prepared.times.map((t, idx) => ({
+      time: t,
+      value: idx === 0 ? prepared.minPrice : (idx === prepared.n ? prepared.maxPrice : prepared.closes[idx])
+    }));
+    anchorSeries.setData(anchorData);
+
+    const s0 = prepared.closes[0];
+    priceSeries.setData([{ time: prepared.times[0], open: s0, high: s0, low: s0, close: s0 }]);
+    volumeSeries.setData([]);
+    lwChart.timeScale().fitContent();
+  }
+}
+
+function setReelSymbols(centerRow) {
+  reelCols.forEach((col, i) => {
+    const cells = col.querySelectorAll('.reel-cell');
+    const idx = SYMBOLS.indexOf(centerRow[i]);
+    cells[0].textContent = SYMBOLS[(idx + 1 + SYMBOLS.length) % SYMBOLS.length];
+    cells[1].textContent = centerRow[i];
+    cells[2].textContent = SYMBOLS[(idx + 2 + SYMBOLS.length) % SYMBOLS.length];
+  });
+}
+
+function spinReelsFrame() {
+  reelCols.forEach((col) => {
+    const cells = col.querySelectorAll('.reel-cell');
+    cells.forEach((cell) => {
+      cell.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
     });
-
-    await Promise.all(spinPromises);
-    document.getElementById('slot-reels').classList.remove('spinning');
-    checkWins();
+  });
 }
 
-function checkWins() {
-    let winTotal = 0;
-    const winningIndices = [];
+/**
+ * 5. Synchronized 10-Second Replay Loop with Pause / Resume & Real Reel Spin
+ */
+function toggleRunPause() {
+  ensureAudio();
 
-    for (let r = 0; r < 3; r++) {
-        if (currentReels[0][r].id === currentReels[1][r].id && currentReels[1][r].id === currentReels[2][r].id) {
-            winTotal += currentReels[0][r].value * bet;
-            winningIndices.push({ reel: 0, row: r }, { reel: 1, row: r }, { reel: 2, row: r });
-        }
-    }
-    if (currentReels[0][0].id === currentReels[1][1].id && currentReels[1][1].id === currentReels[2][2].id) {
-        winTotal += currentReels[1][1].value * bet;
-        winningIndices.push({ reel: 0, row: 0 }, { reel: 1, row: 1 }, { reel: 2, row: 2 });
-    }
-    if (currentReels[0][2].id === currentReels[1][1].id && currentReels[1][1].id === currentReels[2][0].id) {
-        winTotal += currentReels[1][1].value * bet;
-        winningIndices.push({ reel: 0, row: 2 }, { reel: 1, row: 1 }, { reel: 2, row: 0 });
+  // If currently playing -> PAUSE
+  if (isRunning && !isPaused) {
+    isPaused = true;
+    stopAllTimers();
+    runBtn.textContent = 'RESUME';
+    slotStatusBadge.textContent = 'PAUSED';
+    slotStatusBadge.style.backgroundColor = 'var(--muted)';
+    slotStatusBadge.style.color = '#ffffff';
+    return;
+  }
+
+  // If finished -> restart from 0
+  if (replayState.index >= prepared.n) {
+    resetView();
+  }
+
+  isRunning = true;
+  isPaused = false;
+  runBtn.textContent = 'PAUSE';
+  setControlsLocked(true);
+
+  function runBar(i) {
+    if (!isRunning || isPaused) return;
+
+    if (i >= prepared.n) {
+      isRunning = false;
+      isPaused = false;
+      stopAllTimers();
+      runBtn.textContent = 'RUN';
+      setControlsLocked(false);
+      slotStatusBadge.textContent = 'DONE';
+      slotStatusBadge.style.backgroundColor = '#0a0a0a';
+      slotStatusBadge.style.color = '#ffffff';
+      playSound('done');
+      return;
     }
 
-    if (winTotal > 0) {
-        balance += winTotal;
-        displayWin.innerText = `WIN +$${winTotal.toLocaleString()}`;
-        displayWin.style.opacity = '1';
-        playSound(600, 'triangle', 0.4);
+    const dur = Math.max(120, prepared.durationsMs[i]);
+    slotStatusBadge.textContent = `SPIN #${i + 1}`;
+    slotStatusBadge.style.backgroundColor = 'var(--accent-yellow)';
+    slotStatusBadge.style.color = '#0a0a0a';
 
-        winningIndices.forEach(pos => {
-            const reelEl = document.getElementById(`reel-${pos.reel}`);
-            if (reelEl && reelEl.children[pos.row]) reelEl.children[pos.row].classList.add('winning-symbol');
-        });
-    }
+    // Actual reel spinning frames
+    if (reelIntervalId) clearInterval(reelIntervalId);
+    playSound('tick');
+    reelIntervalId = setInterval(spinReelsFrame, 55);
 
-    isSpinning = false;
-    updateUI();
+    const tid = setTimeout(() => {
+      if (reelIntervalId) {
+        clearInterval(reelIntervalId);
+        reelIntervalId = null;
+      }
+      if (!isRunning || isPaused) return;
 
-    if (autoSpin && balance >= bet) {
-        setTimeout(handleSpin, 800);
-    }
+      currentStep = i + 1;
+      replayState.index = currentStep;
+      replayState.elapsedMs += prepared.durationsMs[i] + prepared.pausePerBarMs;
+
+      const ret = prepared.returns[i];
+      replayState.cumSimpleRet += ret;
+      const payout = prepared.payouts[i];
+      const pct = prepared.percentiles[i];
+      const relVol = prepared.rawWeights[i] * 100;
+
+      replayState.balance = replayState.balance - prepared.betPerSpin + payout;
+      const equity = initialCapital * (1 + replayState.cumSimpleRet);
+      if (equity > replayState.peakEquity) replayState.peakEquity = equity;
+      const dd = (equity - replayState.peakEquity) / replayState.peakEquity;
+      if (dd < replayState.maxDd) replayState.maxDd = dd;
+
+      // Update Lightweight Charts incrementally (Candlestick + Single-Color Volume)
+      const t = prepared.times[currentStep];
+      const bar = prepared.bars[i];
+      const v = prepared.volumes[i];
+      priceSeries.update({ time: t, open: bar.open, high: bar.high, low: bar.low, close: bar.close });
+      volumeSeries.update({ time: t, value: v });
+
+      // Left panel metrics
+      stdReturn.textContent = `${(replayState.cumSimpleRet * 100) >= 0 ? '+' : ''}${(replayState.cumSimpleRet * 100).toFixed(2)}%`;
+      stdReturn.style.color = replayState.cumSimpleRet >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+      stdEquity.textContent = fmtMoney(equity);
+      stdMdd.textContent = `${(replayState.maxDd * 100).toFixed(2)}%`;
+      stdRelVol.textContent = `${relVol.toFixed(1)}%`;
+      barTooltip.textContent = `Bar ${currentStep}/${prepared.n} · Close ${bar.close} · ${(ret * 100).toFixed(2)}%`;
+
+      // Right panel 3-reel landing + SFX
+      setReelSymbols(pickReelsByPercentile(pct));
+      slotBalance.textContent = fmtMoney(replayState.balance);
+      lastPayoutAmt.textContent = `+${fmtMoney(payout)}`;
+
+      const isWin = payout > prepared.betPerSpin;
+      const isLdw = payout > 0 && payout <= prepared.betPerSpin;
+
+      if (isWin) {
+        lastPayoutAmt.style.color = 'var(--accent-green)';
+        lastPayoutDesc.textContent = `상승 봉! 베팅(${fmtMoney(prepared.betPerSpin)}) 대비 이익 회수`;
+        payoutBanner.classList.remove('pop-win');
+        void payoutBanner.offsetWidth;
+        payoutBanner.classList.add('pop-win');
+        playSound('win');
+      } else if (isLdw) {
+        lastPayoutAmt.style.color = '#d97706';
+        lastPayoutDesc.textContent = `LDW(부분 환급): 하락 봉이지만 최악은 아니어서 지급`;
+        playSound('ldw');
+      } else {
+        lastPayoutAmt.style.color = 'var(--accent-red)';
+        lastPayoutDesc.textContent = `최대 하락 봉(꽝): 환급 $0`;
+        playSound('miss');
+      }
+
+      // Brief 0.3s pause after landing so user can inspect the reel result
+      const pauseTid = setTimeout(() => {
+        if (!isRunning || isPaused) return;
+        runBar(i + 1);
+      }, prepared.pausePerBarMs);
+      timerIds.push(pauseTid);
+    }, dur);
+
+    timerIds.push(tid);
+  }
+
+  runBar(replayState.index);
 }
 
-function updateUI() {
-    displayBalance.innerText = `$${balance.toLocaleString()}`;
-    spinBtn.disabled = isSpinning || balance < bet;
-    spinBtn.style.opacity = (isSpinning || balance < bet) ? '0.4' : '1';
-}
-
-function toggleTurbo() {
-    turboMode = !turboMode;
-    document.getElementById('turbo-btn').classList.toggle('toggle-active');
-    playSound(400, 'sine', 0.1);
-}
-
-function toggleAuto() {
-    autoSpin = !autoSpin;
-    document.getElementById('auto-btn').classList.toggle('toggle-active');
-    playSound(400, 'sine', 0.1);
-    if (autoSpin && !isSpinning) handleSpin();
-}
+// Event Bindings
+tickerSelect.addEventListener('change', prepareReplay);
+windowSelect.addEventListener('change', prepareReplay);
+durationRange.addEventListener('input', () => {
+  totalReplaySec = Number(durationRange.value);
+  durationVal.textContent = `${totalReplaySec}s`;
+  prepareReplay();
+});
+capMinus.addEventListener('click', () => {
+  initialCapital = Math.max(1000, initialCapital - 1000);
+  capDisplay.textContent = fmtMoney(initialCapital);
+  prepareReplay();
+});
+capPlus.addEventListener('click', () => {
+  initialCapital = Math.min(50000, initialCapital + 1000);
+  capDisplay.textContent = fmtMoney(initialCapital);
+  prepareReplay();
+});
+runBtn.addEventListener('click', toggleRunPause);
+resetBtn.addEventListener('click', resetView);
+window.addEventListener('resize', () => {
+  if (lwChart) {
+    lwChart.applyOptions({
+      width: lwChartContainer.clientWidth,
+      height: lwChartContainer.clientHeight
+    });
+  }
+});
 
 /* --- HUB DATA & RENDER --- */
 let spokeData = [];
@@ -236,7 +667,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
         document.getElementById('mobile-filter').value = category;
 
         renderCards(category);
-        playSound(300, 'sine', 0.05);
     });
 });
 
@@ -249,16 +679,15 @@ document.getElementById('mobile-filter').addEventListener('change', (e) => {
     });
 
     renderCards(category);
-    playSound(300, 'sine', 0.05);
 });
 
 function toggleTheme() {
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    playSound(isDark ? 400 : 500, 'sine', 0.05);
+    applyChartTheme();
 }
 
-window.onload = () => {
-    initGame();
+window.addEventListener('load', () => {
+    prepareReplay();
     fetchData();
-};
+});

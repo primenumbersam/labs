@@ -9,10 +9,21 @@
     --bauhaus-black: #111111;
     --bauhaus-white: #FFFFFF;
     --border-thick: 4px;
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+    --surface: #ffffff;
+    --muted: #525252;
+    --border: #0a0a0a;
+    --shadow: #0a0a0a;
+    --accent-red: #e53945;
+    --accent-yellow: #f4b41a;
+    --accent-green: #16a34a;
+    --panel-inv-bg: #0a0a0a;
+    --panel-inv-fg: #ffffff;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans KR', sans-serif;
     background-color: var(--bauhaus-white);
     color: var(--bauhaus-black);
     margin: 0;
@@ -39,105 +50,141 @@ body {
     border: var(--border-thick) solid var(--bauhaus-black);
 }
 
-/* Slot Machine Layout Optimization */
-.slot-machine-container {
-    background-color: transparent;
-    padding: 1.25rem 1.5rem 1.5rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    /* Mobile First */
-    gap: 1.5rem;
-    align-items: center;
+/* Backtest Slot Replay Hero Styles */
+.brutal-box {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 0 var(--shadow);
 }
 
-@media (min-width: 1024px) {
-    .slot-machine-container {
-        grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.8fr);
-        padding: 1.75rem 2rem 2rem;
-        gap: 2rem;
-    }
+.brutal-box-sm {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    box-shadow: 3px 3px 0 0 var(--shadow);
 }
 
-@media (min-width: 1280px) {
-    .slot-machine-container {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        padding: 2rem 2.5rem 2.5rem;
-        gap: 3rem;
-    }
+.brutal-inv {
+    background: var(--panel-inv-bg);
+    color: var(--panel-inv-fg);
+    border: 3px solid var(--border);
 }
 
-.reel-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-    background-color: var(--bauhaus-black);
-    padding: 0.5rem;
-    position: relative;
+.brutal-btn {
+    background: var(--surface);
+    color: var(--fg);
+    border: 2px solid var(--border);
+    font-weight: 800;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    cursor: pointer;
 }
 
-@media (min-width: 640px) {
-    .reel-grid {
-        gap: 1rem;
-        padding: 1rem;
-    }
+.brutal-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 0 var(--shadow);
 }
 
-.reel {
-    height: 180px;
-    overflow: hidden;
-    background-color: #EEE;
-    width: 60px;
-    position: relative;
+.brutal-btn:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 0 var(--shadow);
 }
 
-@media (min-width: 640px) {
-    .reel {
-        height: 240px;
-        width: 80px;
-    }
+.brutal-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
-.symbol {
-    height: 60px;
-    width: 60px;
+.spin-circle {
+    width: 112px;
+    height: 112px;
+    border-radius: 9999px;
+    background: var(--accent-red);
+    color: #ffffff;
+    border: 3px solid var(--border);
+    box-shadow: 5px 5px 0 0 var(--shadow);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    font-size: 1.05rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
-    background-color: white;
-    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    user-select: none;
 }
 
-@media (min-width: 640px) {
-    .symbol {
-        height: 80px;
-        width: 80px;
-        font-size: 2.5rem;
-    }
+.spin-circle:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 0 var(--shadow);
+}
+
+.spin-circle:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 0 var(--shadow);
+}
+
+.spin-circle:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.slot-cabinet {
+    background: #0a0a0a;
+    border: 3px solid var(--border);
+    padding: 16px;
+    box-shadow: 5px 5px 0 0 var(--shadow);
+}
+
+.reel-col {
+    background: #ffffff;
+    overflow: hidden;
+    height: 294px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.reel-cell {
+    height: 98px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.85rem;
+    line-height: 1;
+    transition: transform 0.08s linear;
+}
+
+.reel-cell.center-line {
+    background: rgba(244, 180, 26, 0.16);
+    border-top: 2px dashed rgba(229, 57, 69, 0.65);
+    border-bottom: 2px dashed rgba(229, 57, 69, 0.65);
+}
+
+@keyframes popWin {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+.pop-win {
+    animation: popWin 0.28s ease;
+}
+
+select.brutal-select {
+    background: var(--surface);
+    color: var(--fg);
+    border: 2px solid var(--border);
+    font-weight: 700;
+    padding: 6px 10px;
+    outline: none;
+    cursor: pointer;
 }
 
 .circle {
     border-radius: 50%;
-}
-
-.spinning .symbol {
-    filter: blur(2px);
-}
-
-.winning-symbol {
-    background-color: var(--bauhaus-yellow) !important;
-    animation: win-pulse 0.5s infinite alternate;
-    z-index: 10;
-}
-
-@keyframes win-pulse {
-    from {
-        transform: scale(1);
-    }
-
-    to {
-        transform: scale(1.05);
-    }
 }
 
 .filter-btn {
@@ -308,6 +355,14 @@ html {
 /* Dark Mode Theme Overrides */
 html.dark {
     color-scheme: dark;
+    --bg: #0e0e0e;
+    --fg: #f5f5f5;
+    --surface: #171717;
+    --muted: #a3a3a3;
+    --border: #f5f5f5;
+    --shadow: #000000;
+    --panel-inv-bg: #000000;
+    --panel-inv-fg: #f5f5f5;
 }
 
 html.dark body {
@@ -326,8 +381,7 @@ html.dark .bauhaus-border {
     border-color: #F5F5F5 !important;
 }
 
-html.dark header#hero,
-html.dark .slot-machine-container {
+html.dark header#hero {
     background-color: transparent !important;
     color: #F5F5F5 !important;
 }
@@ -356,37 +410,7 @@ html.dark #theme-label-dark {
     color: var(--bauhaus-yellow);
 }
 
-html.dark #bet-box {
-    background-color: #181818 !important;
-    color: #F5F5F5 !important;
-}
 
-html.dark #bet-box button {
-    background-color: #262626 !important;
-    color: #F5F5F5 !important;
-    border-color: #F5F5F5 !important;
-}
-
-html.dark #bet-box button:hover {
-    background-color: #333333 !important;
-}
-
-html.dark #turbo-btn,
-html.dark #auto-btn {
-    background-color: #181818 !important;
-    color: #F5F5F5 !important;
-}
-
-html.dark #turbo-btn:hover,
-html.dark #auto-btn:hover {
-    background-color: #2a2a2a !important;
-}
-
-html.dark #turbo-btn.toggle-active,
-html.dark #auto-btn.toggle-active {
-    background-color: var(--bauhaus-blue) !important;
-    color: #FFFFFF !important;
-}
 
 html.dark .reel {
     background-color: #262626;

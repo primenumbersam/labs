@@ -18,7 +18,7 @@
     "repo": "quant",
     "url": "https://primenumbersam.pages.dev",
     "title": "Quant: 투기모형 자료·학습·검증·실행",
-    "description": "KIS 전용, 다중자산 국면별, 초고속, 초경량 서버<br>c.f. Freqtrade, NautilusT, 무환각, 일관성, 저비용<br>Go: DB + Lab + Bot Server (Deterministic)",
+    "description": "제도권 전용, 다중자산 국면별, 초고속, 초경량 서버<br>c.f. Freqtrade, NautilusT, 무환각, 일관성, 저비용<br>Go: DB + Lab + Bot Server (Deterministic)",
     "target-audience": "",
     "desired-impact": "국면탐지·패턴탐색·가설검증",
     "domain": "investment",
@@ -30,10 +30,10 @@
     "image": "screenshot/screen-quant.webp"
   },
   {
-    "repo": "mini-diary-trading",
+    "repo": "mini-terminal",
     "url": "https://github.com/primenumbersam/mini-diary-trading",
-    "title": "Mini Trading Solution",
-    "description": "Bybit V5 전용, 동일비중 기술적 매매 계획+실행+복기<br>c.f. LEAN, Hummingbot, tradesviz, tradervue<br>Local + GCP: FastAPI/HTMX/js + SQLite",
+    "title": "Mini Trading Terminal",
+    "description": "블록체인 전용, 동일비중 기술적 매매 계획+실행+복기<br>c.f. LEAN, TradeZella, tradesviz, tradervue<br>Local + GCP: FastAPI/HTMX/js + SQLite",
     "target-audience": "주관적 예측의 체계적 복기가 필요한 금융시장 투자자 및 분석가",
     "desired-impact": "Alternative to tradesviz,  tradervue",
     "domain": "investment",
@@ -58,7 +58,7 @@
     "tool-deploy": "github",
     "filter": "static",
     "image": "screenshot/screen-digitals.jpg"
-  }, 
+  },
   {
     "repo": "gdrive-sites",
     "url": "https://sites.gitsam.com/apps",
@@ -133,7 +133,7 @@
     "tool-deploy": "streamlit community cloud",
     "filter": "dynamic",
     "image": "screenshot/screen-superstar-vix.jpg"
-  },   
+  },
   {
     "repo": "lab-pfo-etf",
     "url": "https://gitsam.com/lab-pfo-etf/",
@@ -208,7 +208,7 @@
     "tool-deploy": "vercel",
     "filter": "dynamic",
     "image": "screenshot/screen-kimp.jpg"
-  },  
+  },
   {
     "repo": "mini-bb",
     "url": "https://mini-bb.vercel.app",
@@ -223,7 +223,7 @@
     "tool-deploy": "github",
     "filter": "dynamic",
     "image": "screenshot/screen-mini-bb.jpg"
-  },      
+  },
   {
     "repo": "mini-tools-webapi",
     "url": "https://gitsam.com/mini-tools-webapi/",
