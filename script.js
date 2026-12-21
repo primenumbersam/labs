@@ -82,15 +82,22 @@ const DATASETS = {
   }
 };
 
-// Slot Symbols & Pre-sorted Percentile Mapping
-const SYMBOLS = ['💀', '🍒', '🍋', '🔔', '💎'];
-function pickReelsByPercentile(pct) {
-  if (pct <= 0.08) return ['💀', '🍒', '🍋']; // Worst / Max Drop -> Miss
-  if (pct <= 0.30) return ['🍒', '🍒', '💀']; // Small LDW
-  if (pct <= 0.55) return ['🍋', '🍋', '🍒']; // Medium LDW
-  if (pct <= 0.78) return ['🍋', '🍋', '🍋']; // Break-even / Mild Gain
-  if (pct <= 0.92) return ['🔔', '🔔', '🔔']; // Strong Gain
-  return ['💎', '💎', '💎'];                  // Top Percentile Jackpot
+// Classic 777 Slot Symbols & Outcome Mapping
+const SYMBOLS = ['7', '💎', '🔔', '🍒', '🍋'];
+function pickReelsByOutcome(ret, pct) {
+  if (ret > 0) {
+    if (pct >= 0.85) return ['7', '7', '7']; // Big Win Jackpot
+    if (pct >= 0.65) return ['💎', '💎', '💎']; // High Win
+    if (pct >= 0.45) return ['🔔', '🔔', '🔔']; // Medium Win
+    return ['🍒', '🍒', '🍒'];                  // Classic Win
+  }
+  if (ret === 0) return ['🍋', '🍋', '🍋'];
+  // Loss: mismatched classic reels
+  return pct <= 0.15 ? ['7', '🍒', '🍋'] : ['🍒', '🍋', '🔔'];
+}
+
+function renderSymbolHtml(sym) {
+  return sym === '7' ? '<span class="sym-seven">7</span>' : sym;
 }
 
 // App State
@@ -307,14 +314,13 @@ function prepareReplay() {
     returns.push((closes[i] - closes[i - 1]) / closes[i - 1]);
   }
 
-  const rMin = Math.min(...returns);
-  const effectiveFloor = rMin < 0 ? rMin : -0.005;
-  const betPerSpin = initialCapital * Math.abs(effectiveFloor);
-  const payouts = returns.map((r) => Math.max(0, initialCapital * (r - effectiveFloor)));
+  // Dynamic per-spin bet: Win -> bet = pnl, payout = 2x bet (+pnl net); Loss -> bet = |pnl|, payout = 0 (-|pnl| net)
+  const bets = returns.map((r) => Math.abs(initialCapital * r));
+  const payouts = returns.map((r, idx) => (r > 0 ? bets[idx] * 2 : (r === 0 ? bets[idx] : 0)));
 
-  const sorted = [...payouts].sort((a, b) => a - b);
-  const percentiles = payouts.map((p) => {
-    const idx = sorted.indexOf(p);
+  const sorted = [...returns].sort((a, b) => a - b);
+  const percentiles = returns.map((r) => {
+    const idx = sorted.indexOf(r);
     return n > 1 ? idx / (n - 1) : 0.5;
   });
 
@@ -356,16 +362,15 @@ function prepareReplay() {
     maxVolume,
     returns,
     rawWeights,
-    rMin: effectiveFloor,
-    betPerSpin,
+    bets,
     payouts,
     percentiles,
     durationsMs,
     pausePerBarMs
   };
 
-  slotBet.textContent = fmtMoney(betPerSpin);
-  betPctLabel.textContent = `${(effectiveFloor * 100).toFixed(2)}%`;
+  slotBet.textContent = '$0';
+  betPctLabel.textContent = 'DYNAMIC';
 
   resetView();
 }
@@ -414,6 +419,8 @@ function resetView() {
   barTooltip.textContent = `Bar 0 / ${prepared.n} · Ready`;
 
   slotBalance.textContent = fmtMoney(initialCapital);
+  slotBet.textContent = '$0';
+  betPctLabel.textContent = 'DYNAMIC';
   slotStatusBadge.textContent = 'READY';
   slotStatusBadge.style.backgroundColor = 'transparent';
   slotStatusBadge.style.color = 'var(--fg)';
@@ -441,9 +448,9 @@ function setReelSymbols(centerRow) {
   reelCols.forEach((col, i) => {
     const cells = col.querySelectorAll('.reel-cell');
     const idx = SYMBOLS.indexOf(centerRow[i]);
-    cells[0].textContent = SYMBOLS[(idx + 1 + SYMBOLS.length) % SYMBOLS.length];
-    cells[1].textContent = centerRow[i];
-    cells[2].textContent = SYMBOLS[(idx + 2 + SYMBOLS.length) % SYMBOLS.length];
+    cells[0].innerHTML = renderSymbolHtml(SYMBOLS[(idx + 1 + SYMBOLS.length) % SYMBOLS.length]);
+    cells[1].innerHTML = renderSymbolHtml(centerRow[i]);
+    cells[2].innerHTML = renderSymbolHtml(SYMBOLS[(idx + 2 + SYMBOLS.length) % SYMBOLS.length]);
   });
 }
 
@@ -451,7 +458,7 @@ function spinReelsFrame() {
   reelCols.forEach((col) => {
     const cells = col.querySelectorAll('.reel-cell');
     cells.forEach((cell) => {
-      cell.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+      cell.innerHTML = renderSymbolHtml(SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
     });
   });
 }
@@ -500,6 +507,10 @@ function toggleRunPause() {
     }
 
     const dur = Math.max(120, prepared.durationsMs[i]);
+    const currentBet = prepared.bets[i];
+    const currentRet = prepared.returns[i];
+    slotBet.textContent = fmtMoney(currentBet);
+    betPctLabel.textContent = `${(currentRet * 100) >= 0 ? '+' : ''}${(currentRet * 100).toFixed(2)}%`;
     slotStatusBadge.textContent = `SPIN #${i + 1}`;
     slotStatusBadge.style.backgroundColor = 'var(--accent-yellow)';
     slotStatusBadge.style.color = '#0a0a0a';
@@ -522,11 +533,12 @@ function toggleRunPause() {
 
       const ret = prepared.returns[i];
       replayState.cumSimpleRet += ret;
+      const bet = prepared.bets[i];
       const payout = prepared.payouts[i];
       const pct = prepared.percentiles[i];
       const relVol = prepared.rawWeights[i] * 100;
 
-      replayState.balance = replayState.balance - prepared.betPerSpin + payout;
+      replayState.balance = replayState.balance - bet + payout;
       const equity = initialCapital * (1 + replayState.cumSimpleRet);
       if (equity > replayState.peakEquity) replayState.peakEquity = equity;
       const dd = (equity - replayState.peakEquity) / replayState.peakEquity;
@@ -548,27 +560,23 @@ function toggleRunPause() {
       barTooltip.textContent = `Bar ${currentStep}/${prepared.n} · Close ${bar.close} · ${(ret * 100).toFixed(2)}%`;
 
       // Right panel 3-reel landing + SFX
-      setReelSymbols(pickReelsByPercentile(pct));
+      setReelSymbols(pickReelsByOutcome(ret, pct));
       slotBalance.textContent = fmtMoney(replayState.balance);
       lastPayoutAmt.textContent = `+${fmtMoney(payout)}`;
 
-      const isWin = payout > prepared.betPerSpin;
-      const isLdw = payout > 0 && payout <= prepared.betPerSpin;
-
-      if (isWin) {
+      if (ret > 0) {
         lastPayoutAmt.style.color = 'var(--accent-green)';
-        lastPayoutDesc.textContent = `상승 봉! 베팅(${fmtMoney(prepared.betPerSpin)}) 대비 이익 회수`;
+        lastPayoutDesc.textContent = `WIN 2x! 베팅(${fmtMoney(bet)}) -> 2배 당첨`;
         payoutBanner.classList.remove('pop-win');
         void payoutBanner.offsetWidth;
         payoutBanner.classList.add('pop-win');
         playSound('win');
-      } else if (isLdw) {
-        lastPayoutAmt.style.color = '#d97706';
-        lastPayoutDesc.textContent = `하락 봉: 부분 환급`;
-        playSound('ldw');
+      } else if (ret === 0) {
+        lastPayoutAmt.style.color = 'var(--fg)';
+        lastPayoutDesc.textContent = `보합(0.00%): 변동 없음`;
       } else {
         lastPayoutAmt.style.color = 'var(--accent-red)';
-        lastPayoutDesc.textContent = `최대 하락 봉: 꽝`;
+        lastPayoutDesc.textContent = `LOSS! 베팅(${fmtMoney(bet)}) 미적중 꽝`;
         playSound('miss');
       }
 
