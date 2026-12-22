@@ -17,32 +17,32 @@
   {
     "repo": "quant",
     "url": "https://primenumbersam.pages.dev",
-    "title": "Quant: 투기모형 자료·학습·검증·실행",
-    "description": "제도권 전용, 다중자산 국면별, 초고속, 초경량 서버<br>c.f. Freqtrade, NautilusT, 무환각, 일관성, 저비용<br>Go: DB + Lab + Bot Server (Deterministic)",
-    "target-audience": "",
+    "title": "투기모형 자료·학습·검증",
+    "description": "제도권 전용, 국면별 다중자산 전략<br>c.f. 무환각, 일관성, 저비용, 초고속, 초경량 서버<br>Go: DB + Lab + Bot Server (Deterministic)",
+    "target-audience": "Freqtrade, NautilusT, tradesviz, tradervue",
     "desired-impact": "국면탐지·패턴탐색·가설검증",
     "domain": "investment",
     "ai-use-stage": "development",
     "tool-ecosystem": "go",
-    "tool-framework": "go",
+    "tool-framework": "gonum, Vite, PreAct",
     "tool-deploy": "local",
     "filter": "dynamic",
-    "image": "screenshot/screen-quant.webp"
+    "image": "screenshot/arena.webp"
   },
   {
     "repo": "mini-terminal",
     "url": "https://github.com/primenumbersam/mini-diary-trading",
-    "title": "Mini Trading Terminal",
-    "description": "블록체인 전용, 동일비중 기술적 매매 계획+실행+복기<br>c.f. LEAN, TradeZella, tradesviz, tradervue<br>Local + GCP: FastAPI/HTMX/js + SQLite",
+    "title": "투기전략 검증·실행·감시·일지",
+    "description": "블록체인 전용, 개별종목 기술적 매매 계획+실행+복기<br>c.f. ccxt Terminal, TradeZella, LEAN<br>Local + GCP: SQLite + FastAPI/HTMX/js",
     "target-audience": "주관적 예측의 체계적 복기가 필요한 금융시장 투자자 및 분석가",
     "desired-impact": "Alternative to tradesviz,  tradervue",
     "domain": "investment",
     "ai-use-stage": "development",
-    "tool-ecosystem": "Go",
+    "tool-ecosystem": "python",
     "tool-framework": "FastAPI, HTMX",
     "tool-deploy": "local",
     "filter": "dynamic",
-    "image": "screenshot/screen-trading-diary.jpg"
+    "image": "screenshot/screen-quant.webp"
   },
   {
     "repo": "mini-quant",
