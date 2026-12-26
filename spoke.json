@@ -1,20 +1,5 @@
 [
   {
-    "repo": "game",
-    "url": "https://game.primenumbersam.workers.dev/",
-    "title": "언어유희·잡다상식·감정위로",
-    "description": "Edu-tainment: 아재의 두뇌운동 보상 웹게임<br>Cloudflare: PWA + Capacitor + Tailscale",
-    "target-audience": "",
-    "desired-impact": "",
-    "domain": "technology",
-    "ai-use-stage": "development",
-    "tool-ecosystem": "TypeScript + Vite + PreAct",
-    "tool-framework": "emulatorJS, rust, tauri",
-    "tool-deploy": "cloudflare",
-    "filter": "dynamic",
-    "image": "screenshot/screen-mini-games.jpg"
-  },
-  {
     "repo": "mini-bb",
     "url": "https://mini-bb.vercel.app",
     "title": "Mini Browser Board",
@@ -28,10 +13,25 @@
     "tool-deploy": "github",
     "filter": "dynamic",
     "image": "screenshot/screen-mini-bb.jpg"
-  },  
+  },
+  {
+    "repo": "lms",
+    "url": "https://github.com/primenumbersam/lms",
+    "title": "초경량 인강 + 쇼핑몰 시스템",
+    "description": "호구방지용 금융투자 실전지식 교육 LMS<br>Cloudflare: Web App, Hono Framework + D1",
+    "target-audience": "강의 자료 생산 비용 및 시간 최소화. 가볍고 관리가 쉬운 강의팔이 시스템이 필요한 1인 강사",
+    "desired-impact": "",
+    "domain": "commerce",
+    "ai-use-stage": "production",
+    "tool-ecosystem": "ai",
+    "tool-framework": "hono, rust",
+    "tool-deploy": "cloudflare",
+    "filter": "dynamic",
+    "image": "screenshot/screen-lms.jpg"
+  },
   {
     "repo": "quant",
-    "url": "https://primenumbersam.pages.dev",
+    "url": "https://primenumbersam-krx.static.hf.space/",
     "title": "투기모형 자료·학습·검증·신호 SaaS",
     "description": "제도권 전용, 국면별 다중자산 전략<br>c.f. 무환각, 일관성, 저비용, 초고속, 초경량 SaaS",
     "target-audience": "",
@@ -42,11 +42,11 @@
     "tool-framework": "go, Vite, PreAct",
     "tool-deploy": "cloudflare",
     "filter": "dynamic",
-    "image": "screenshot/bot.webp"
+    "image": "screenshot/screen-quant-desk.webp"
   },
   {
     "repo": "quant-terminal",
-    "url": "https://github.com/primenumbersam/mini-diary-trading",
+    "url": "https://primenumbersam.pages.dev",
     "title": "전략 검증·실행·감시·일지 Self-host",
     "description": "블록체인 전용, 개별종목 기술적 매매 계획+실행+복기<br>c.f. ccxt Terminal, TradeZella, LEAN",
     "target-audience": "",
@@ -57,7 +57,7 @@
     "tool-framework": "go, Vite, PreAct",
     "tool-deploy": "local",
     "filter": "dynamic",
-    "image": "screenshot/screen-quant.webp"
+    "image": "screenshot/screen-quant-terminal.webp"
   },
   {
     "repo": "gdrive-sites",
@@ -420,21 +420,6 @@
     "image": "screenshot/screen-netlify-eleventy.jpg"
   },
   {
-    "repo": "lms",
-    "url": "https://github.com/primenumbersam/lms",
-    "title": "금융투자 실전지식 교육 LMS",
-    "description": "호구방지용 초경량 인강 + 쇼핑몰 시스템<br>Cloudflare: Web App, Hono Framework + D1",
-    "target-audience": "강의 자료 생산 비용 및 시간 최소화. 가볍고 관리가 쉬운 강의팔이 시스템이 필요한 1인 강사",
-    "desired-impact": "",
-    "domain": "commerce",
-    "ai-use-stage": "production",
-    "tool-ecosystem": "ai",
-    "tool-framework": "hono, rust",
-    "tool-deploy": "cloudflare",
-    "filter": "dynamic",
-    "image": "screenshot/screen-lms.jpg"
-  },
-  {
     "repo": "data-finance-us",
     "url": "https://github.com/primenumbersam/data-finance-us/",
     "title": "Dataset: US Finance",
@@ -478,5 +463,20 @@
     "tool-deploy": "google AppSheet",
     "filter": "dynamic",
     "image": "screenshot/screen-brand-appsheet.jpg"
+  },
+  {
+    "repo": "game",
+    "url": "https://game.primenumbersam.workers.dev/",
+    "title": "언어유희·잡다상식·감정위로",
+    "description": "Edu-tainment: 아재의 두뇌운동 보상 웹게임<br>Cloudflare: PWA + Capacitor + Tailscale",
+    "target-audience": "",
+    "desired-impact": "",
+    "domain": "technology",
+    "ai-use-stage": "development",
+    "tool-ecosystem": "TypeScript + Vite + PreAct",
+    "tool-framework": "emulatorJS, rust, tauri",
+    "tool-deploy": "cloudflare",
+    "filter": "dynamic",
+    "image": "screenshot/screen-mini-games.jpg"
   }
 ]
